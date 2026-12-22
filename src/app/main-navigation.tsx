@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 // New links inherit URL matching and the shared selected style automatically.
 const navigation = [
   { label: "Shop", href: "/shop/all", matchPath: "/shop" },
-  { label: "Signature Flavours", href: "/shop/all?category=Cakes" },
+  { label: "Signature Flavours", href: "/signature-flavours" },
   { label: "Custom Cakes", href: "/custom-cakes" },
   { label: "Weddings", href: "/contact?enquiry=wedding-cake" },
   { label: "Our Story", href: "/about" },

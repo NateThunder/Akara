@@ -61,7 +61,7 @@ export default function HomeMotion() {
           invalidateOnRefresh: true,
         },
       });
-      heroTimeline.fromTo(image, { scale: 1 }, { scale: desktop ? 1.2 : 1.14 }, 0);
+      heroTimeline.fromTo(image, { scale: 1 }, { scale: desktop ? 1.03 : 1.01 }, 0);
       heroTimeline.fromTo(photo, { y: 0 }, {
         y: () => hero.offsetHeight * (desktop ? 0.34 : 0.2),
       }, 0);
@@ -88,22 +88,6 @@ export default function HomeMotion() {
         gsap.from(intro.querySelector("p"), {
           y: 20, opacity: 0, duration: 0.9, delay: 0.3, ease: "power2.out",
           scrollTrigger: { id: "home-intro-copy", trigger: intro, start: "top 85%", once: true },
-        });
-      }
-      const signatureCopy = root.querySelector<HTMLElement>(".signature-feature .bakery-story-copy");
-      if (signatureCopy) {
-        const entrance = gsap.fromTo(signatureCopy.children, { y: 12, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.45, stagger: 0.07, ease: "power2.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            id: "home-signature-copy", trigger: signatureCopy, start: "top 85%", once: true,
-          },
-        });
-        // Keyboard users should never focus an action that is still hidden.
-        const revealOnFocus = () => entrance.progress(1);
-        signatureCopy.addEventListener("focusin", revealOnFocus);
-        context.add(() => {
-          return () => signatureCopy.removeEventListener("focusin", revealOnFocus);
         });
       }
       const slices = root.querySelector<HTMLElement>(".editorial-slice-image");

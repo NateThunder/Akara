@@ -7,8 +7,8 @@ import { customCakeColours as colours, flavourMenus, categories, sizes, dietaryS
 const extras = [{ name: "Pack of Candles", price: 3, icon: "candle" }, { name: "Flowers", price: 15, icon: "flower" }, { name: "Fruit", price: 8, icon: "fruit" }, { name: "Maraschino Cherries", price: 4, icon: "cherries" }];
 const money = (value: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(value);
 const storageKey = "akara-custom-cake-v2";
-type Selection = { category: "standard" | "vegan"; glutenFree: boolean; inscription: boolean; flavour: number; size: number; colour: number; message: string; extras: string[]; delivery: string; date: string; time: string };
-const initial: Selection = { category: "standard", glutenFree: false, inscription: false, flavour: 0, size: 1, colour: 0, message: "", extras: [], delivery: "Collection", date: "", time: "" };
+type Selection = { category: (typeof categories)[number]["id"]; inscription: boolean; flavour: number; size: number; colour: number; message: string; extras: string[]; delivery: string; date: string; time: string };
+const initial: Selection = { category: "standard", inscription: false, flavour: 0, size: 1, colour: 0, message: "", extras: [], delivery: "Collection", date: "", time: "" };
 const timeSlots = ["10:00–12:00", "12:00–14:00", "14:00–16:00"];
 
 function Icon({ name }: { name: string }) {
@@ -72,14 +72,10 @@ function Step({ number, title, hint, children }: { number: number; title: string
   return <fieldset className="custom-step"><legend><span className="custom-step-number">{number}</span><span>{title}</span></legend><p className="custom-step-hint">{hint}</p>{children}</fieldset>;
 }
 
-function menuKey(selection: Selection): keyof typeof flavourMenus {
-  return selection.glutenFree ? (selection.category === "vegan" ? "veganGf" : "gf") : selection.category;
-}
-
 function validSaved(value: unknown): value is Selection {
   if (!value || typeof value !== "object") return false;
   const s = value as Selection;
-  return ["standard", "vegan"].includes(s.category) && typeof s.glutenFree === "boolean" && Number.isInteger(s.flavour) && !!flavourMenus[menuKey(s)][s.flavour] && Number.isInteger(s.size) && !!sizes[s.size] && Number.isInteger(s.colour) && !!colours[s.colour]
+  return categories.some(item => item.id === s.category) && Number.isInteger(s.flavour) && !!flavourMenus[s.category][s.flavour] && Number.isInteger(s.size) && !!sizes[s.size] && Number.isInteger(s.colour) && !!colours[s.colour]
     && typeof s.inscription === "boolean" && typeof s.message === "string" && s.message.length <= 30 && (s.inscription || s.message === "")
     && Array.isArray(s.extras) && s.extras.every(name => extras.some(extra => extra.name === name))
     && ["Collection", "Local delivery"].includes(s.delivery) && typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && timeSlots.includes(s.time);
@@ -97,10 +93,10 @@ export default function CakeCustomiser() {
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         const parsed = JSON.parse(stored);
-        // Retain selections saved before Gluten-Free became an independent option.
-        const saved: unknown = parsed && typeof parsed === "object" && !("glutenFree" in parsed)
-          ? { ...parsed, category: parsed.category === "gf" ? "standard" : parsed.category, glutenFree: parsed.category === "gf" }
-          : parsed;
+        // The previous format stored Gluten-Free as a flag on Standard cakes.
+        const saved: unknown = parsed?.category === "standard" && parsed.glutenFree === true
+          ? { ...parsed, category: "gf" }
+          : parsed?.category === "vegan" && parsed.glutenFree === true ? null : parsed;
         if (validSaved(saved)) { setSelection(saved); setStatus("Your saved cake has been restored. You can keep editing below."); }
       }
     } catch { setStatus("Browser storage is unavailable. You can still customise your cake."); }
@@ -109,24 +105,32 @@ export default function CakeCustomiser() {
     setSelection(previous => ({ ...previous, [key]: value }));
     setStatus("");
   }
-  const flavours = flavourMenus[menuKey(selection)];
-  const categoryName = `${selection.category === "vegan" ? "Vegan" : "Standard"}${selection.glutenFree ? " + Gluten-Free" : ""}`;
+  const flavours = flavourMenus[selection.category];
+  const categoryName = categories.find(item => item.id === selection.category)?.name;
   const flavour = flavours[selection.flavour];
   const size = sizes[selection.size];
-  const supplement = selection.category === "standard" && !selection.glutenFree ? 0 : dietarySupplement[size.inches];
+  const supplement = selection.category === "standard" ? 0 : dietarySupplement[size.inches];
   const total = !flavour || size.price === null ? null : size.price + supplement + (selection.inscription ? 3.5 : 0) + extras.filter(extra => selection.extras.includes(extra.name)).reduce((sum, extra) => sum + extra.price, 0) + (selection.delivery === "Local delivery" ? 4 : 0);
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!flavour) { setStatus("Vegan + Gluten-Free flavours are coming soon. Please choose another combination to save your cake."); return; }
+    if (!flavour) { setStatus("Please choose a flavour to save your cake."); return; }
     try { localStorage.setItem(storageKey, JSON.stringify(selection)); setStatus("Your cake is saved in this browser. No order has been placed."); }
     catch { setStatus("Your browser could not save this cake. Please allow local storage and try again."); }
   }
   return <form className="custom-cake-form" onSubmit={save}>
     <div className="custom-cake-steps">
       <Step number={1} title="Cake flavour" hint="Choose your favourite flavour.">
-        <fieldset className="custom-categories"><legend>Cake category</legend><div>{categories.map(item => <label className="custom-choice" key={item.id}><input type={item.id === "gf" ? "checkbox" : "radio"} name={item.id === "gf" ? "glutenFree" : "category"} checked={item.id === "gf" ? selection.glutenFree : selection.category === item.id} onChange={() => { setSelection(previous => item.id === "gf" ? { ...previous, glutenFree: !previous.glutenFree, flavour: 0 } : { ...previous, category: item.id, flavour: 0 }); setStatus(""); }} /><span className="custom-choice-face">{item.name}</span></label>)}</div></fieldset>
-        <p className="custom-category-note">Choose Standard or Vegan. Add Gluten-Free to either.</p>
-        {!flavour ? <p className="custom-flavour-description" role="status">Vegan + Gluten-Free flavours are coming soon. Please choose another combination for now.</p> : <p className="custom-category-note">{!supplement ? "Our ten signature flavours." : `${categoryName} flavours. Supplement: +£2 for 4″, +£5 for 6″ and 8″, +£7 for 10″.`}</p>}
+        <fieldset className="custom-categories">
+          <legend>Cake category</legend>
+          <div>{categories.map(item => <label className="custom-choice" key={item.id}>
+            <input type="radio" name="category" value={item.id} checked={selection.category === item.id} onChange={() => {
+              setSelection(previous => ({ ...previous, category: item.id, flavour: 0 }));
+              setStatus("");
+            }} />
+            <span className="custom-choice-face">{item.name}</span>
+          </label>)}</div>
+        </fieldset>
+        <p className="custom-category-note">{!supplement ? "Our ten signature flavours." : `${categoryName} flavours. Supplement: +£2 for 4″, +£5 for 6″ and 8″, +£7 for 10″.`}</p>
         <div className="custom-flavours" data-count={flavours.length}>{flavours.map((item, index) => <label className="custom-choice custom-flavour" key={item.name}>
           <input type="radio" name="flavour" checked={selection.flavour === index} onChange={() => update("flavour", index)} />
           <span className="custom-choice-face"><Slice {...item} /><strong>{item.name}</strong><small>{supplement ? `+${money(supplement)} for ${size.inches}″` : "Included"}</small></span>
@@ -134,7 +138,7 @@ export default function CakeCustomiser() {
         {flavour && <p className="custom-flavour-description" aria-live="polite"><strong>{flavour.name}</strong> — {flavour.description}</p>}
       </Step>
       <Step number={2} title="Size" hint="Select the perfect size.">
-        <div className="custom-sizes">{sizes.map((item, index) => <label className="custom-choice" key={item.inches}><input type="radio" name="size" checked={selection.size === index} onChange={() => update("size", index)} /><span className="custom-choice-face"><strong>{item.inches}″</strong><span>Serves {item.serves}</span><small>{!flavour || item.price === null ? "Price on enquiry" : money(item.price + (selection.category === "standard" && !selection.glutenFree ? 0 : dietarySupplement[item.inches]))}</small></span></label>)}</div>
+        <div className="custom-sizes">{sizes.map((item, index) => <label className="custom-choice" key={item.inches}><input type="radio" name="size" checked={selection.size === index} onChange={() => update("size", index)} /><span className="custom-choice-face"><strong>{item.inches}″</strong><span>Serves {item.serves}</span><small>{!flavour || item.price === null ? "Price on enquiry" : money(item.price + (selection.category === "standard" ? 0 : dietarySupplement[item.inches]))}</small></span></label>)}</div>
       </Step>
       <Step number={3} title="Colour theme" hint={`Pick your perfect colour. ${colours[selection.colour].name} selected · included.`}>
         <div className="custom-colours">{colours.map((item, index) => <label className="custom-colour" key={item.name} style={{ "--cake-swatch": item.colour } as CSSProperties}><input type="radio" name="colour" checked={selection.colour === index} onChange={() => update("colour", index)} /><span className="custom-swatch" /><span>{item.name}</span></label>)}</div>
