@@ -1,12 +1,15 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import MainNavigation from "./main-navigation";
 
 // Temporarily disabled; set to true to restore the bakery services strip.
 const SHOW_SERVICE_STRIP = false;
 
-export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+export default function SiteHeader() {
+  const pathname = usePathname();
+  const overlay = pathname === "/";
   const header = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -17,7 +20,7 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     };
     updateHeight();
     const updateContrast = () => {
-      const hero = document.querySelector(".editorial-hero");
+      const hero = overlay ? document.querySelector(".editorial-home .editorial-hero") : null;
       element.toggleAttribute("data-past-hero", Boolean(hero && hero.getBoundingClientRect().bottom <= element.getBoundingClientRect().bottom));
     };
     updateContrast();
@@ -29,7 +32,7 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       window.removeEventListener("scroll", updateContrast);
       document.documentElement.style.removeProperty("--site-header-height");
     };
-  }, []);
+  }, [overlay]);
 
   return (<>
       <ul className={`service-strip${!SHOW_SERVICE_STRIP || overlay ? " service-strip-hidden" : ""}`} aria-label="Bakery services">

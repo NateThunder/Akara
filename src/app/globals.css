@@ -1733,34 +1733,20 @@ html.lenis, html.lenis body { height: auto; }
 .site-header { position: sticky; top: 0; z-index: 20; }
 .site-header-overlay { position: fixed; inset: 0 0 auto; }
 .site-header-overlay[data-past-hero],
-.site-header:has(+ .signature-page),
-.mobile-drawer {
-  background-color: transparent;
-  background-image: url("/nav-condensation.webp");
-  background-size: 1024px auto;
-  background-position: center top;
-}
-
-.mobile-drawer {
-  background-size: 1024px max(245px, 100dvh);
+.site-header:not(.site-header-overlay) {
+  background-color: var(--site-background);
 }
 
 @supports (backdrop-filter: blur(5px)) {
   .site-header-overlay[data-past-hero],
-  .site-header:has(+ .signature-page),
+  .site-header:not(.site-header-overlay),
   .mobile-drawer {
+    background-color: var(--site-grain-wash);
     backdrop-filter: blur(5px);
   }
 }
 .site-header-overlay[data-past-hero] .main-nav a,
 .site-header-overlay[data-past-hero] .menu-toggle { color: var(--readable-ink); }
-.site-header-overlay[data-past-hero] .main-nav a,
-.site-header-overlay[data-past-hero] .menu-toggle,
-.site-header:has(+ .signature-page) .main-nav a,
-.site-header:has(+ .signature-page) .menu-toggle,
-.mobile-drawer {
-  text-shadow: 0 0 4px var(--site-background);
-}
 .site-header-overlay[data-past-hero] .main-nav a:focus-visible,
 .site-header-overlay[data-past-hero] .menu-toggle:focus-visible,
 .site-header-overlay[data-past-hero] .wordmark:focus-visible { outline-color: var(--brand-teal); }
@@ -1965,19 +1951,27 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* Homepage photography, flavour strip and category frames. */
-.editorial-home { --home-brush-height: clamp(52px, 8vw, 128px); }
 .editorial-home .editorial-hero { min-height: 100svh; }
-.editorial-home .editorial-hero-copy {
-  padding-bottom: calc(var(--home-brush-height) + 14px);
-}
 .editorial-hero .editorial-hero-outline { gap: 12px; }
 .home-story-grid {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
   gap: clamp(28px, 4vw, 64px);
-  width: min(100% - 48px, 1280px);
-  margin-inline: auto;
+  padding-inline: max(24px, (100% - 1280px) / 2);
   padding-block: clamp(44px, 6vw, 96px);
+}
+.home-story-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/story-leaf-light.webp") center top / 100% auto no-repeat;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  opacity: .216;
+  pointer-events: none;
 }
 .editorial-home .home-story-copy {
   display: block;
@@ -2000,6 +1994,7 @@ html.lenis, html.lenis body { height: auto; }
   border: 4px solid var(--site-background);
   border-radius: 50% 50% 0 0 / 40% 40% 0 0;
   outline: 1px solid var(--brand-teal);
+  box-shadow: 6px 12px 18px #3422141c, 14px 26px 36px #3422140d;
 }
 .home-story-photos .home-lewa-photo {
   position: absolute;
@@ -2007,6 +2002,7 @@ html.lenis, html.lenis body { height: auto; }
   width: 45%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  box-shadow: 5px 9px 16px #34221424, 12px 20px 30px #3422140f;
 }
 .home-story-photos .home-lewa-photo img {
   object-position: 55% 56%;
@@ -2108,30 +2104,41 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .editorial-home-content {
-  --home-paper-offset: -180px;
   --home-paper-wash: color-mix(in srgb, var(--site-background) 42%, transparent);
   position: relative;
-}
-.editorial-home-content,
-.editorial-home-content::before {
   background-color: var(--site-background);
   background-image: linear-gradient(var(--home-paper-wash), var(--home-paper-wash)), url("/Video/textures/Paper.webp");
-  background-position: center top, center var(--home-paper-offset);
+  background-position: center top, center -180px;
   background-size: auto, 720px 720px;
 }
-.editorial-home-content::before {
+.editorial-home :is(.favourite, .favourite-caption) { background: transparent; }
+.editorial-home .favourite-caption::before { content: none; }
+.editorial-home .favourites-three {
+  --baking-cups-width: clamp(116px, 17vw, 270px);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(44px, 5vw, 80px) calc(var(--baking-cups-width) * .88 + 16px);
+  background-color: transparent;
+  background-image:
+    url("/favourites-baking-cups.webp"),
+    url("/favourites-tabletop.webp");
+  background-position: left bottom, center bottom;
+  background-repeat: no-repeat;
+  background-size:
+    var(--baking-cups-width) auto,
+    100% clamp(42px, 5.5vw, 92px);
+}
+.editorial-home .favourites-three::before {
   content: "";
   position: absolute;
-  inset: auto 0 100%;
-  height: var(--home-brush-height);
-  /* Align the paper tile with the section below. The brush image only supplies its alpha. */
-  background-position: center top, center calc(var(--home-paper-offset) + var(--home-brush-height));
-  mask: url("/hero-brush-overlay.webp") center top / 100% 230% no-repeat;
+  z-index: -1;
+  inset: clamp(-72px, -5vw, -36px) auto auto 0;
+  width: clamp(144px, 24vw, 380px);
+  aspect-ratio: 1;
+  background: url("/favourites-leaf-shadow.webp") left top / contain no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 34%);
   pointer-events: none;
 }
-.editorial-home :is(.favourites-three, .favourite, .favourite-caption) { background: transparent; }
-.editorial-home .favourite-caption::before { content: none; }
-.editorial-home .favourites-three { padding-block: clamp(44px, 5vw, 80px); }
 .editorial-home .favourites-heading h2 { margin-bottom: 12px; }
 .favourites-three .favourite-card-link {
   display: block;
@@ -2153,7 +2160,9 @@ html.lenis, html.lenis body { height: auto; }
   .home-flavour-carousel a:hover { text-decoration: underline; }
 }
 @media (min-width: 700px) {
-  .home-story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+  .home-story-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  }
   .home-flavour-carousel li { flex-basis: calc(100% / 3); }
   .favourites-three .favourite:nth-child(2) { margin-block: clamp(14px, 3vw, 44px); }
   .favourites-three .favourite:nth-child(2) .favourite-image { aspect-ratio: 1; }

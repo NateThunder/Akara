@@ -1,5 +1,4 @@
 ﻿import type { Metadata } from "next";
-import SiteHeader from "../site-header";
 import HomeFooter from "../home-footer";
 import StoryMotion from "./story-motion";
 
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <SiteHeader />
       <StoryMotion>
         <section className="story-hero" aria-labelledby="story-heading">
           <div className="story-hero-copy">

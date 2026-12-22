@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import HomeFooter from "../home-footer";
-import SiteHeader from "../site-header";
 import SignatureFlavours from "./flavour-list";
 
 export const metadata: Metadata = {
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 export default function SignatureFlavoursPage() {
   return (
     <>
-      <SiteHeader />
       <main id="main-content" tabIndex={-1} className="signature-page">
         <h1>Signature Flavours</h1>
         <SignatureFlavours />

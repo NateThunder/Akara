@@ -1,5 +1,4 @@
 import HomeMotion from "./home-motion";
-import SiteHeader from "./site-header";
 import HomeFooter from "./home-footer";
 import HomeFlavourCarousel from "./home-flavour-carousel";
 
@@ -11,7 +10,6 @@ const categories = [
 
 export default function Home() {
   return <>
-    <SiteHeader overlay />
     <main id="main-content" tabIndex={-1} className="editorial-home">
       <HomeMotion />
       <section className="editorial-hero" aria-labelledby="joy-heading">
