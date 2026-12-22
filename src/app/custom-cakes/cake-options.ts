@@ -48,7 +48,6 @@ export const flavourMenus = {
     cake("Hazelnut Mocha Cake (nuts)", "Espresso cocoa-rich sponge, filled with whipped mocha hazelnut ‘meringue’ buttercream and toasted hazelnut praline, covered in hazelnut mocha buttercream.", chocolate),
   ],
   // Add confirmed recipes here when the combined menu is ready.
-  veganGf: [] as Flavour[],
 } satisfies Record<string, Flavour[]>;
 
 // Existing sample base prices retained; the new 4-inch base price awaits confirmation.
