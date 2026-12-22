@@ -1732,9 +1732,35 @@ html.lenis, html.lenis body { height: auto; }
 /* Client edits: persistent transparent navigation and a quieter introduction. */
 .site-header { position: sticky; top: 0; z-index: 20; }
 .site-header-overlay { position: fixed; inset: 0 0 auto; }
-.site-header-overlay[data-past-hero] { background: var(--site-background); }
+.site-header-overlay[data-past-hero],
+.site-header:has(+ .signature-page),
+.mobile-drawer {
+  background-color: transparent;
+  background-image: url("/nav-condensation.webp");
+  background-size: 1024px auto;
+  background-position: center top;
+}
+
+.mobile-drawer {
+  background-size: 1024px max(245px, 100dvh);
+}
+
+@supports (backdrop-filter: blur(5px)) {
+  .site-header-overlay[data-past-hero],
+  .site-header:has(+ .signature-page),
+  .mobile-drawer {
+    backdrop-filter: blur(5px);
+  }
+}
 .site-header-overlay[data-past-hero] .main-nav a,
 .site-header-overlay[data-past-hero] .menu-toggle { color: var(--readable-ink); }
+.site-header-overlay[data-past-hero] .main-nav a,
+.site-header-overlay[data-past-hero] .menu-toggle,
+.site-header:has(+ .signature-page) .main-nav a,
+.site-header:has(+ .signature-page) .menu-toggle,
+.mobile-drawer {
+  text-shadow: 0 0 4px var(--site-background);
+}
 .site-header-overlay[data-past-hero] .main-nav a:focus-visible,
 .site-header-overlay[data-past-hero] .menu-toggle:focus-visible,
 .site-header-overlay[data-past-hero] .wordmark:focus-visible { outline-color: var(--brand-teal); }
@@ -1772,10 +1798,6 @@ html.lenis, html.lenis body { height: auto; }
 .editorial-hero h1 em { white-space: nowrap; }
 
 /* Signature Flavours catalogue */
-.site-header:has(+ .signature-page) {
-  background-color: var(--site-background);
-}
-
 .signature-page {
   padding: clamp(40px, 6vw, 96px) 20px;
   background: var(--site-background);
@@ -1943,7 +1965,11 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* Homepage photography, flavour strip and category frames. */
+.editorial-home { --home-brush-height: clamp(52px, 8vw, 128px); }
 .editorial-home .editorial-hero { min-height: 100svh; }
+.editorial-home .editorial-hero-copy {
+  padding-bottom: calc(var(--home-brush-height) + 14px);
+}
 .editorial-hero .editorial-hero-outline { gap: 12px; }
 .home-story-grid {
   display: grid;
@@ -1989,14 +2015,45 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .home-flavour-carousel {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: stretch;
-  padding-inline: clamp(6px, 2vw, 32px);
-  border-block: 1px solid var(--brand-teal);
   color: var(--brand-teal);
+  text-align: center;
+}
+.home-flavour-ribbon {
+  --icing-height: clamp(56px, 7vw, 125px);
+  position: relative;
+  height: calc(var(--icing-height) + clamp(24px, 4vw, 64px));
+  overflow: clip;
+}
+.home-flavour-icing {
+  --icing-cap-width: clamp(28px, 10%, 180px);
+  --icing-unrevealed: 0%;
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: var(--icing-height);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.home-flavour-icing::before,
+.home-flavour-icing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/flavour-buttercream.webp") center / 100% 100% no-repeat;
+}
+.home-flavour-icing::before {
+  clip-path: inset(0 calc(var(--icing-unrevealed) + var(--icing-cap-width) - 12px) 0 0);
+}
+.home-flavour-icing::after {
+  clip-path: inset(0 0 0 calc(100% - var(--icing-cap-width)));
+  mask-image: linear-gradient(to right, transparent calc(100% - var(--icing-cap-width)), black calc(100% - var(--icing-cap-width) + 12px));
+  transform: translateX(calc(-1 * var(--icing-unrevealed)));
 }
 .home-flavour-carousel ul {
+  position: absolute;
+  top: 50%;
+  inset-inline: clamp(20px, 5vw, 100px);
+  transform: translateY(-50%);
   display: flex;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -2016,49 +2073,61 @@ html.lenis, html.lenis body { height: auto; }
   opacity: .55;
   pointer-events: none;
 }
-.home-flavour-carousel button, .home-flavour-carousel a {
+.home-flavour-carousel a {
   display: grid;
   place-items: center;
-  min-height: 52px;
+  min-height: 44px;
   height: 100%;
-  color: inherit;
-}
-.home-flavour-carousel button {
-  width: 44px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  font-size: 20px;
-}
-.home-flavour-carousel a {
+  color: var(--brand-teal);
   padding: 6px clamp(16px, 3vw, 42px);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: clamp(13px, 1.1vw, 18px);
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: .08em;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
 }
-.home-flavour-carousel :is(a, button):focus-visible {
+.home-flavour-carousel a:focus-visible {
   outline: 2px solid var(--brand-teal);
   outline-offset: -4px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .home-flavour-carousel ul:not(:focus-within) {
+    mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .home-flavour-icing::before { clip-path: none; }
+  .home-flavour-icing::after { display: none; }
   .home-flavour-carousel ul { scroll-snap-type: x mandatory; }
   .home-flavour-carousel li { scroll-snap-align: start; }
   .home-flavour-carousel li[data-repeat] { display: none; }
 }
 
-/* Use one light grain across the homepage cream, including the card captions. */
-.editorial-home {
-  --home-grain-wash: color-mix(in srgb, var(--site-background) 96%, transparent);
-  background: var(--site-background);
-  background-image: linear-gradient(var(--home-grain-wash), var(--home-grain-wash)), var(--site-texture);
-  background-position: center;
-  background-size: auto, cover;
+.editorial-home-content {
+  --home-paper-offset: -180px;
+  --home-paper-wash: color-mix(in srgb, var(--site-background) 42%, transparent);
+  position: relative;
+}
+.editorial-home-content,
+.editorial-home-content::before {
+  background-color: var(--site-background);
+  background-image: linear-gradient(var(--home-paper-wash), var(--home-paper-wash)), url("/Video/textures/Paper.webp");
+  background-position: center top, center var(--home-paper-offset);
+  background-size: auto, 720px 720px;
+}
+.editorial-home-content::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--home-brush-height);
+  /* Align the paper tile with the section below. The brush image only supplies its alpha. */
+  background-position: center top, center calc(var(--home-paper-offset) + var(--home-brush-height));
+  mask: url("/hero-brush-overlay.webp") center top / 100% 230% no-repeat;
+  pointer-events: none;
 }
 .editorial-home :is(.favourites-three, .favourite, .favourite-caption) { background: transparent; }
 .editorial-home .favourite-caption::before { content: none; }
@@ -2081,7 +2150,7 @@ html.lenis, html.lenis body { height: auto; }
 .favourites-three .favourite-shop { display: inline-flex; align-items: center; gap: 6px; text-align: center; }
 
 @media (hover: hover) {
-  .home-flavour-carousel :is(a, button):hover { text-decoration: underline; }
+  .home-flavour-carousel a:hover { text-decoration: underline; }
 }
 @media (min-width: 700px) {
   .home-story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }

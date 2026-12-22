@@ -100,6 +100,17 @@ export default function HomeMotion() {
           },
         });
       }
+      const icing = root.querySelector<HTMLElement>(".home-flavour-icing");
+      if (icing) {
+        gsap.fromTo(icing, { "--icing-unrevealed": "100%" }, {
+          "--icing-unrevealed": "0%",
+          duration: 1.15,
+          ease: "power2.out",
+          scrollTrigger: {
+            id: "home-icing", trigger: icing, start: "top 88%", once: true,
+          },
+        });
+      }
       // GSAP's matchMedia context reverts all timelines, triggers and inline transforms.
       return () => {
         headingSplit?.revert();
