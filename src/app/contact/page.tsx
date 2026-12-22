@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import SiteHeader from "../site-header";
 import HomeFooter from "../home-footer";
 import ContactForm from "./contact-form";
 
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <SiteHeader />
       <main id="main-content" tabIndex={-1} className="contact-page">
         <section className="contact-layout" aria-labelledby="contact-heading">
           <div className="contact-copy">

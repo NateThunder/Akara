@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
+import SiteHeader from "./site-header";
 import "./globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "900"], variable: "--font-navigation", display: "swap" });
@@ -30,6 +31,7 @@ export default function RootLayout({
             </filter>
           </defs>
         </svg>
+        <SiteHeader />
         {children}
       </body>
     </html>
