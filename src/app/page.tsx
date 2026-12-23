@@ -14,7 +14,7 @@ export default function Home() {
       <HomeMotion />
       <section className="editorial-hero" aria-labelledby="joy-heading">
         <div className="editorial-hero-copy">
-          <h1 id="joy-heading">Our cake philosophy <em>is joy.</em></h1>
+          <h1 id="joy-heading">Our cake philosophy<br /> <em>is joy.</em></h1>
           <p>Extraordinary cakes. Unexpected flavours.<br />Made with a little imagination in Dennistoun, Glasgow.</p>
           <a className="hero-button editorial-hero-outline" href="#home-signature-flavours">
             Discover our signature flavours <span aria-hidden="true">&#8599;</span>

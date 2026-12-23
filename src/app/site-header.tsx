@@ -34,6 +34,12 @@ export default function SiteHeader() {
     };
   }, [overlay]);
 
+  const logo = (
+    <a className={`wordmark${overlay ? " overlay-wordmark" : ""}`} href="/" aria-label="Akara Bakery home">
+      <img className="site-logo" src="/Video/logo3.webp" alt="Akara Bakery" />
+    </a>
+  );
+
   return (<>
       <ul className={`service-strip${!SHOW_SERVICE_STRIP || overlay ? " service-strip-hidden" : ""}`} aria-label="Bakery services">
         <li>
@@ -63,14 +69,9 @@ export default function SiteHeader() {
           <span className="service-label-mobile">Vegan &amp; GF</span>
         </li>
       </ul>
+      {overlay && logo}
       <header ref={header} className={`site-header${overlay ? " site-header-overlay" : ""}`}>
-        <a className="wordmark" href="/" aria-label="Akara Bakery home">
-          <img
-            className="site-logo"
-            src="/Video/logo3.webp"
-            alt="Akara Bakery"
-          />
-        </a>
+        {!overlay && logo}
         <MainNavigation />
         <div className="header-actions">
           <button type="button" aria-label="Search (coming soon)" disabled>
