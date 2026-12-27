@@ -2056,7 +2056,7 @@ html.lenis, html.lenis body { height: auto; }
   z-index: -1;
   background: url("/story-leaf-light.webp") center top / 100% auto no-repeat;
   transform: scaleX(-1);
-  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 clamp(48px, 7vw, 120px), #000 65%, transparent);
   opacity: .216;
   pointer-events: none;
 }
