@@ -62,7 +62,6 @@ h1, h2, h3, h4, h5, h6 {
 .custom-cakes-page { color: #353831; background: transparent; min-height: 100svh; padding-top: 36px; font-size: 16px; line-height: 1.5; }
 .custom-cakes-heading, .custom-cake-steps { width: min(100% - 40px, 1060px); margin-inline: auto; }
 .custom-cakes-heading { padding-bottom: 32px; }
-.custom-cakes-heading > p { margin: 0 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; }
 .custom-cakes-heading h1 { margin: 0; color: var(--text-teal); font: 400 clamp(36px, 5vw, 56px)/1.15 var(--font-display); }
 .custom-cake-form { margin: 0; }
 .custom-step { min-width: 0; margin: 0 0 32px; padding: 0; border: 0; }
@@ -1218,7 +1217,6 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
   .story-hero-copy { padding-block: 48px; }
   .story-hero h1 { font-size: clamp(110px, 13vw, 192px); }
   .story-hero h1 { margin-bottom: 32px; }
-  .story-hero .story-eyebrow { margin-bottom: 32px; }
   .story-panel { min-height: 620px; }
   .story-today { grid-template-columns: .8fr 1.2fr; }
   .story-today .story-display { font-size: clamp(58px, 5.9vw, 100px); }
@@ -1302,7 +1300,6 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
   }
   .story-panel-copy h3 { font-size: 30px; }
   .akara-story .story-body { font-size: 17px; line-height: 1.7; }
-  .story-hero-copy .story-eyebrow { margin-bottom: 20px; }
   .story-link { align-self: flex-start; }
 }
 @media (max-width: 1023px) {
@@ -2235,12 +2232,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 .favourites-three .favourite-card-link:focus-visible { outline: 3px solid var(--brand-teal); }
 .favourites-three .favourite-image { aspect-ratio: 4 / 5; }
-.favourites-three .favourite-image img {
-  object-fit: contain;
-  object-position: center bottom;
-  padding: 3%;
-  transform-origin: center bottom;
-}
 .favourites-three .favourite-caption { grid-template-rows: auto 1fr auto; padding: 16px 0 0; }
 .favourites-three .favourite-caption p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; text-wrap: balance; }
 .favourites-three .favourite-shop { display: inline-flex; align-items: center; gap: 6px; text-align: center; }
