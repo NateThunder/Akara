@@ -21,18 +21,12 @@ export default function CakePreview({ icing, kind, message }: {
           <stop offset=".78" stopColor="white" stopOpacity="0" />
           <stop offset="1" stopColor="#7c492c" stopOpacity=".24" />
         </radialGradient>
-        <g id={kind + "-shell"}>
-          <path d="M-13 2C-17 -13 2 -16 18 2C8 2 -5 18 -13 2" fill={icing} stroke="#78462d" strokeOpacity=".14" />
-          <path d="M-12 2Q-8 12 14 2Q-7 5 -12 2" fill="#774125" opacity=".15" />
-          <path d="M-10 -3Q-5 -10 10 -2Q-5 -6 -10 -3" fill="white" opacity=".85" />
-        </g>
       </defs>
       <circle cy="4" r="169" fill="#673921" opacity=".09" />
       <circle r="168" fill="#fffdf7" stroke="#e1cfb3" />
       <circle cy="3" r="154" fill="#c99e78" />
       <circle r="154" fill={icing} />
       <circle r="154" fill={`url(#${kind}-light)`} />
-      {Array.from({ length: 40 }, (_, i) => <use key={i} href={"#" + kind + "-shell"} transform={`rotate(${i*9}) translate(0 -143)`} />)}
       {kind === "flower" && <CakeFlowers />}
       {kind === "fruit" && <CakeFruit />}
       {kind === "cherries" && <CakeCherries />}
