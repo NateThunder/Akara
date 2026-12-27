@@ -1,126 +1,128 @@
-"use client";
-
-import { useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { flavourMenus } from "../custom-cakes/cake-options";
-
 import { signatureCatalogue } from "./catalogue";
 
-function FlavourPreview({ index }: { index: number }) {
+type Slug = (typeof signatureCatalogue)[number][0];
+type Layer = [label: string, arrow: string];
+
+// The arrows share a 1000-unit canvas with each photograph. Their endpoints
+// follow that cake's actual sponge, filling and frosting as the figure scales.
+const layers: Record<Slug, Layer[]> = {
+  creamvictoria: [
+    ["Swiss meringue buttercream", "M130 169 Q134 261 257 325"],
+    ["Mascarpone cream", "M894 174 Q890 268 771 293"],
+    ["Stewed raspberry compote", "M568 572 Q559 486 433 460"],
+  ],
+  "red-velvet-cake": [
+    ["Buttermilk sponge", "M140 180 C129 260 189 313 303 335"],
+    ["Vanilla cream cheese frosting", "M875 183 Q872 245 783 258"],
+  ],
+  chocolateganachecake: [
+    ["Cocoa-rich sponge", "M154 178 Q126 260 319 314"],
+    ["Double chocolate ganache", "M895 183 Q901 242 759 224"],
+  ],
+  cerealsprinklecake: [
+    ["Swiss buttercream", "M131 173 Q94 235 293 276"],
+    ["Cornflake custard buttercream", "M892 181 Q875 252 723 257"],
+    ["White chocolate feuilletine", "M573 517 Q581 424 451 343"],
+    ["Funfetti sponge", "M175 541 Q151 456 313 431"],
+  ],
+  carrotcake: [
+    ["Spiced carrot sponge", "M150 175 Q168 310 345 323"],
+    ["Nutmeg cream cheese frosting", "M873 182 Q836 251 682 233"],
+  ],
+  passionfruitcoconutcake: [
+    ["Coconut & cardamom sponge", "M140 173 Q99 250 337 280"],
+    ["Cardamom buttercream", "M864 176 Q852 241 733 233"],
+    ["Passionfruit jam", "M550 519 Q533 395 459 361"],
+    ["Macaroon crumble", "M168 537 Q93 386 360 302"],
+  ],
+  blackforestcake: [
+    ["Cocoa-rich sponge", "M169 175 Q153 252 323 302"],
+    ["Cherry ganache", "M881 162 Q923 208 758 190"],
+    ["Mascarpone cream", "M594 507 Q590 373 489 327"],
+    ["Stewed cherries", "M165 542 Q145 431 331 415"],
+  ],
+  gfearlgreyberry: [
+    ["Earl Grey sponge", "M143 178 Q92 236 226 343"],
+    ["Mixed berry buttercream", "M895 179 Q890 245 792 257"],
+    ["Seasonal berry compote", "M554 514 Q518 435 399 423"],
+  ],
+  lemonlavenderblueberry: [
+    ["Lavender & lemon sponge", "M162 180 Q124 279 357 361"],
+    ["Preserved lemon buttercream", "M863 187 Q804 118 673 225"],
+    ["Lemon curd", "M592 530 Q606 448 461 386"],
+    ["Blueberry compote", "M168 545 Q161 482 352 458"],
+  ],
+  bananachocnutcaramel: [
+    ["Banana sponge", "M166 178 Q119 251 324 334"],
+    ["Hazelnut milk chocolate ganache", "M881 191 Q871 255 734 264"],
+    ["Miso caramel", "M590 520 Q542 435 464 424"],
+    ["Hazelnut feuilletine", "M165 546 Q119 394 334 355"],
+  ],
+};
+
+const posterOrder: Slug[] = [
+  "creamvictoria", "red-velvet-cake", "chocolateganachecake", "cerealsprinklecake",
+  "carrotcake", "passionfruitcoconutcake", "blackforestcake", "gfearlgreyberry",
+  "lemonlavenderblueberry", "bananachocnutcaramel",
+];
+
+function Flavour({ slug }: { slug: Slug }) {
+  const index = signatureCatalogue.findIndex(([id]) => id === slug);
+  const [, dietary, catalogueDescription] = signatureCatalogue[index];
   const { name, description } = flavourMenus.standard[index];
-  const [slug, dietary, catalogueDescription] = signatureCatalogue[index];
+  const notes = layers[slug];
+  const photo = `/signature-flavours/layers/${slug}`;
+  const featured = slug === "creamvictoria";
 
   return (
-    <>
-      <img key={slug} src={`/signature-flavours/${slug}.webp`} alt={`${name} cake`} width={720} height={540} loading="lazy" />
-      <div key={name} className="signature-copy">
+    <article className="signature-flavour" id={`signature-${slug}`}>
+      <h2><Link href={`/shop/${slug}`} prefetch={false}>{name}</Link></h2>
+      {featured && (
+        <p className="signature-intro">Pillowy vanilla sponge. Tastes like a cream scone dressed as a cake &amp; every bite is pure bliss.</p>
+      )}
+      <figure className="signature-layers" data-notes={notes.length}>
+        <div className="signature-photo">
+          <Image
+            unoptimized
+            src={`${photo}.webp`}
+            style={{ maskImage: `url("${photo}.svg")` }}
+            alt={`${name} with a slice cut to show the layers`}
+            width={1000}
+            height={750}
+            loading={featured ? "eager" : "lazy"}
+          />
+        </div>
+        <svg className="signature-arrows" viewBox="0 0 1000 600" aria-hidden="true">
+          <defs>
+            <marker id={`tip-${slug}`} markerUnits="userSpaceOnUse" markerWidth="44" markerHeight="44" refX="39" refY="22" orient="auto">
+              <path d="M6 7 Q23 12 39 22 Q22 24 8 38" />
+            </marker>
+          </defs>
+          {notes.map(([label, arrow]) => (
+            <path key={label} d={arrow} markerEnd={`url(#tip-${slug})`} />
+          ))}
+        </svg>
+        <figcaption>
+          {notes.map(([label]) => <span key={label}>{label}</span>)}
+        </figcaption>
+      </figure>
+      <details className="signature-notes">
+        <summary>{dietary ? "Flavour & dietary notes" : "Flavour notes"}</summary>
         <p>{catalogueDescription ?? description}</p>
-        {dietary && <p className="signature-flavour-dietary">{dietary}</p>}
-      </div>
-    </>
+        {dietary && <p><strong>{dietary}</strong></p>}
+        <Link href={`/shop/${slug}`}>Shop {name} <span aria-hidden="true">&rarr;</span></Link>
+      </details>
+    </article>
   );
 }
 
 export default function SignatureFlavours() {
-  const [current, setCurrent] = useState(0);
-  const [hover, setHover] = useState<number | null>(null);
-  const [focus, setFocus] = useState<number | null>(null);
-  const selected = focus ?? hover ?? current;
-  const list = useRef<HTMLUListElement>(null);
-
-  useLayoutEffect(() => {
-    const element = list.current;
-    if (!element) return;
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const automatic = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
-    const rows = Array.from(element.children);
-    function selectNearest() {
-      let distance = Infinity;
-      let nearest = 0;
-      rows.forEach((row, index) => {
-        const { top, height } = row.getBoundingClientRect();
-        const delta = Math.abs(top + height / 2 - window.innerHeight / 2);
-        if (delta < distance) {
-          distance = delta;
-          nearest = index;
-        }
-      });
-      setCurrent(nearest);
-    }
-    function sync() {
-      window.removeEventListener("scroll", selectNearest);
-      window.removeEventListener("resize", selectNearest);
-      if (!desktop.matches) setHover(null);
-      if (automatic.matches) {
-        selectNearest();
-        window.addEventListener("scroll", selectNearest, { passive: true });
-        window.addEventListener("resize", selectNearest);
-      }
-    }
-    sync();
-    desktop.addEventListener("change", sync);
-    automatic.addEventListener("change", sync);
-    return () => {
-      desktop.removeEventListener("change", sync);
-      automatic.removeEventListener("change", sync);
-      window.removeEventListener("scroll", selectNearest);
-      window.removeEventListener("resize", selectNearest);
-    };
-  }, []);
-
   return (
-    <div className="signature-flavour-catalogue">
-      <ul className="signature-flavour-list" ref={list}>
-        {flavourMenus.standard.map(({ name }, index) => {
-          const [slug] = signatureCatalogue[index];
-          const isActive = index === selected;
-          return (
-            <li key={slug} className="signature-flavour" data-active={isActive}>
-              <button
-                type="button"
-                aria-label={name}
-                aria-expanded={isActive}
-                aria-controls={`signature-${slug} signature-desktop-preview`}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse" && window.matchMedia("(min-width: 1024px)").matches) {
-                    setHover(index);
-                  }
-                }}
-                onPointerLeave={() => setHover(null)}
-                onBlur={() => setFocus(null)}
-                onFocus={(event) => {
-                  if (!event.currentTarget.matches(":focus-visible")) return;
-                  if (window.matchMedia("(min-width: 1024px)").matches) setFocus(index);
-                }}
-                onClick={(event) => {
-                  const button = event.currentTarget;
-                  const mobile = window.matchMedia("(max-width: 1023px)").matches;
-                  if (mobile || event.currentTarget.matches(":focus-visible") || !window.matchMedia("(hover: hover)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                    setCurrent(mobile && isActive ? -1 : index);
-                  }
-                  if (mobile) {
-                    requestAnimationFrame(() => button.scrollIntoView({ block: "nearest" }));
-                  }
-                }}
-              >
-                <span aria-hidden="true">{name}</span>
-                <span aria-hidden="true" className="signature-flavour-italic">{name}</span>
-              </button>
-              <div className="signature-flavour-preview" id={`signature-${slug}`} hidden={!isActive}>
-                {isActive && <FlavourPreview index={index} />}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="signature-flavour-sticky">
-        <div
-          id="signature-desktop-preview"
-          className="signature-flavour-preview"
-          data-side={selected % 2 === 0 ? "left" : "right"}
-        >
-          {selected >= 0 && <FlavourPreview index={selected} />}
-        </div>
-      </div>
+    <div className="signature-flavour-list">
+      {posterOrder.map((slug) => <Flavour key={slug} slug={slug} />)}
     </div>
   );
 }

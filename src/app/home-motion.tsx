@@ -77,7 +77,7 @@ export default function HomeMotion() {
           type: "lines", mask: "lines", autoSplit: true,
           linesClass: "intro-reveal-line",
           onSplit: (split) => gsap.from(split.lines, {
-            yPercent: 101, rotation: 12, transformOrigin: "left center",
+            yPercent: 130, rotation: 12, transformOrigin: "left center",
             duration: 1.2, delay: 0.15, stagger: { amount: 0.3 }, ease: "expo.out",
             scrollTrigger: {
               id: "home-intro-heading", trigger: intro, start: "top 85%",

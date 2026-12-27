@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { Allison } from "next/font/google";
+import Link from "next/link";
 import HomeFooter from "../home-footer";
 import SignatureFlavours from "./flavour-list";
+
+const handwriting = Allison({ weight: "400", subsets: ["latin"], variable: "--font-layer-note" });
 
 export const metadata: Metadata = {
   title: "Signature Flavours | Akara Bakery",
@@ -10,12 +14,15 @@ export const metadata: Metadata = {
 export default function SignatureFlavoursPage() {
   return (
     <>
-      <main id="main-content" tabIndex={-1} className="signature-page">
-        <h1>Signature Flavours</h1>
+      <main id="main-content" tabIndex={-1} className={`signature-page ${handwriting.variable}`}>
+        <header className="signature-title">
+          <h1>Flavours &amp; <em>Cake Layers</em></h1>
+          <p>Where every<br />bite feels<br />mouth fun!</p>
+        </header>
         <SignatureFlavours />
-        <a className="signature-page-shop" href="/shop/all?category=Cakes">
+        <Link className="signature-page-shop" href="/shop/all?category=Cakes">
           Shop our cakes <span aria-hidden="true">&rarr;</span>
-        </a>
+        </Link>
       </main>
       <HomeFooter />
     </>
