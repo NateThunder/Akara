@@ -36,7 +36,9 @@ export default function SiteHeader() {
 
   const logo = (
     <a className={`wordmark${overlay ? " overlay-wordmark" : ""}`} href="/" aria-label="Akara Bakery home">
-      <img className="site-logo" src="/Video/logo3.webp" alt="Akara Bakery" />
+      <span className="site-logo-art">
+        <img className="site-logo" src="/Video/logo3.webp" alt="Akara Bakery" />
+      </span>
     </a>
   );
 
