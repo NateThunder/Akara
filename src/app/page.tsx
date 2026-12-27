@@ -24,20 +24,6 @@ export default function Home() {
       </section>
 
       <div className="editorial-home-content">
-        <section className="home-story-grid" id="home-signature-flavours" tabIndex={-1} aria-labelledby="home-intro-heading">
-          <div className="editorial-intro home-story-copy">
-            <h2 id="home-intro-heading">Because life&apos;s sweetest moments deserve <em>extraordinary flavour,</em> effortless beauty &amp; overflowing <em>joy.</em></h2>
-            <p>We are based in the heart of Dennistoun in Glasgow. Here, you can order your celebration cakes, enquire about wedding cakes or come by the bakery for a slice of our cake specials and a cup of coffee.</p>
-            <a className="hero-button hero-button-primary home-flavour-link" href="/signature-flavours">
-              Explore our flavours <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-          <div className="editorial-slice-image home-slice-photo">
-            <img src="/home-cake-tray.webp" alt="A tray of Akara's cake slices with layers of sponge and buttercream" width={1448} height={1086} />
-          </div>
-        </section>
-        <HomeFlavourCarousel />
-
         <section className="favourites favourites-three" aria-labelledby="favourites-heading">
           <header className="favourites-heading">
             <h2 id="favourites-heading">Shop our favourites</h2>
@@ -56,6 +42,20 @@ export default function Home() {
                 </a>
               </article>
             ))}
+          </div>
+        </section>
+        <HomeFlavourCarousel />
+
+        <section className="home-story-grid" id="home-signature-flavours" tabIndex={-1} aria-labelledby="home-intro-heading">
+          <div className="editorial-intro home-story-copy">
+            <h2 id="home-intro-heading">Because life&apos;s sweetest moments deserve <em>extraordinary flavour,</em> effortless beauty &amp; overflowing <em>joy.</em></h2>
+            <p>We are based in the heart of Dennistoun in Glasgow. Here, you can order your celebration cakes, enquire about wedding cakes or come by the bakery for a slice of our cake specials and a cup of coffee.</p>
+            <a className="hero-button hero-button-primary home-flavour-link" href="/signature-flavours">
+              Explore our flavours <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div className="editorial-slice-image home-slice-photo">
+            <img src="/home-cake-tray.webp" alt="A tray of Akara's cake slices with layers of sponge and buttercream" width={1448} height={1086} />
           </div>
         </section>
       </div>

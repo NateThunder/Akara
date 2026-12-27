@@ -1715,7 +1715,7 @@ html.lenis, html.lenis body { height: auto; }
 .favourites-three .favourites-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .favourites-three .favourite-image { display: block; }
 .favourites-three .favourite-caption { display: grid; justify-items: center; padding-block: 2px; }
-.favourites-three .favourite-caption h3 { margin-bottom: 0; font-size: clamp(24px, 2vw, 30px); line-height: 1.1; }
+.favourites-three .favourite-caption h3 { margin-bottom: 0; font-size: clamp(27px, 2.25vw, 34px); line-height: 1.1; }
 .favourites-three .favourite-shop { min-height: 44px; font-size: 12px; }
 @media (min-width: 700px) {
   .favourites-three .favourites-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2vw, 36px); }
