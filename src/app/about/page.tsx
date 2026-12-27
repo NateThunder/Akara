@@ -13,6 +13,7 @@ export default function AboutPage() {
       <StoryMotion>
         <section className="story-hero" aria-labelledby="story-heading">
           <div className="story-hero-copy">
+            <p className="story-eyebrow">Akara Bakery &middot; Glasgow</p>
             <h1 id="story-heading"><img src="/Video/About/header.webp" alt="Our story" width={1116} height={870} /></h1>
             <p className="story-hero-intro">A little home <em>away from home.</em></p>
             <p className="story-body">From celebration cakes in a home kitchen to a neighbourhood bakery on Duke Street. Come on in.</p>
