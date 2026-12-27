@@ -1799,33 +1799,26 @@ html.lenis, html.lenis body { height: auto; }
   text-align: center;
 }
 .signature-title {
-  position: relative;
+  display: flex;
+  justify-content: center;
   width: min(91%, 58rem);
   margin: 0 auto clamp(2.5rem, 5vw, 5rem);
-  container-type: inline-size;
 }
 .signature-title h1 {
   margin: 0;
   text-align: left;
-  font-size: 22cqw;
-  line-height: .85;
+  font-size: var(--heading-display-size);
+  line-height: 1.08;
   letter-spacing: -.05em;
   word-spacing: .04em;
   white-space: nowrap;
 }
 .signature-title em { display: block; text-align: right; letter-spacing: -.043em; }
-.signature-title p, .signature-intro {
+.signature-intro {
   font-family: "Archia", var(--font-navigation), sans-serif;
   line-height: 1.22;
   text-transform: uppercase;
   text-align: left;
-}
-.signature-title p {
-  position: absolute;
-  right: 0;
-  top: 10%;
-  margin: 0;
-  font-size: 3.3cqw;
 }
 .signature-flavour-list {
   display: grid;
@@ -1878,9 +1871,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 .signature-layers[data-notes="2"] { aspect-ratio: 1000 / 560; }
 .signature-layers[data-notes="4"] { aspect-ratio: 1000 / 740; }
-.signature-flavour:first-child .signature-layers { aspect-ratio: 1000 / 728; }
-.signature-flavour:first-child .signature-photo { top: 0; left: 6%; width: 88%; }
-.signature-flavour:first-child figcaption span:nth-child(3) { top: 64cqw; }
 .signature-photo {
   position: absolute;
   top: 1.5cqw;
@@ -1960,47 +1950,64 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .signature-flavour :is(a, summary) { transition: color .24s; }
-  .signature-arrows > path { animation: layer-arrow .8s ease-out both; }
-  @supports (animation-timeline: view()) {
-    .signature-arrows > path {
-      animation-timeline: view();
-      animation-range: entry 10% entry 80%;
-    }
+  .has-reveals .signature-intro:not(.is-revealed),
+  .has-reveals .signature-layers:not(.is-revealed) :is(figcaption, .signature-arrows) {
+    opacity: 0;
   }
+  .signature-intro.is-revealed {
+    animation: flavour-copy .65s ease-out backwards;
+  }
+  .signature-layers :is(span, path):nth-of-type(2) { --note-delay: .16s; }
+  .signature-layers :is(span, path):nth-of-type(3) { --note-delay: .32s; }
+  .signature-layers :is(span, path):nth-of-type(4) { --note-delay: .48s; }
+  .signature-layers.is-revealed span {
+    animation: flavour-copy .5s ease-out var(--note-delay, 0s) backwards;
+  }
+  .signature-layers.is-revealed .signature-arrows > path {
+    stroke-dasharray: 1;
+    animation: layer-arrow .6s ease-in-out calc(.18s + var(--note-delay, 0s)) backwards;
+  }
+}
+@keyframes flavour-copy {
+  from { opacity: 0; transform: translateY(.6rem); }
 }
 @keyframes layer-arrow {
-  from { opacity: 0; stroke-dasharray: 0 650; }
-  to { opacity: 1; stroke-dasharray: 650 650; }
+  from { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  0%, 93% { marker-end: none; }
+  to { stroke-dashoffset: 0; }
 }
 @media (min-width: 768px) {
-  .signature-flavour-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .signature-flavour:first-child {
-    grid-column: 1 / -1;
-    width: min(83%, 52rem);
+  .signature-flavour {
+    width: min(50%, 39rem);
+    left: 6%;
+    --intro-top: 12cqw;
   }
-  .signature-flavour:nth-child(odd):not(:first-child) {
-    margin-top: min(17vw, 16rem);
-    margin-bottom: max(-17vw, -16rem);
-  }
+  .signature-flavour:nth-child(even) { left: -9%; --intro-top: 30cqw; }
+  .signature-flavour:nth-child(4n + 3) { left: 10%; --intro-top: 23cqw; }
+  .signature-flavour:nth-child(4n) { left: -5%; --intro-top: 16cqw; }
+  .signature-flavour:nth-child(5n) { left: 8%; --intro-top: 32cqw; }
+  .signature-flavour:nth-child(10n) { left: -7%; --intro-top: 21cqw; }
   .signature-layers figcaption { font-size: min(6.3cqw, 2.75rem); }
 }
 @media (min-width: 1024px) {
   .signature-title { width: min(92%, 82.5rem); margin-bottom: min(3.5vw, 3.5rem); }
-  .signature-title h1 { font-size: 11.8cqw; }
   .signature-title em { display: inline; }
-  .signature-title p { font-size: 1.8cqw; }
-  .signature-flavour:first-child { width: min(60%, 47rem); }
-  .signature-flavour:first-child .signature-layers { margin-top: .5rem; }
+  .signature-layers { margin-top: .5rem; }
   .signature-intro {
     position: absolute;
     width: min(12em, 18vw);
-    top: 12cqw;
-    right: 98%;
+    top: var(--intro-top);
+    right: 104%;
     margin: 0;
     padding: 0;
     font-size: clamp(1rem, 1.45vw, 1.3125rem);
     text-align: left;
     text-wrap: pretty;
+  }
+  .signature-flavour:nth-child(even) .signature-intro {
+    right: auto;
+    left: 104%;
   }
 }
 
