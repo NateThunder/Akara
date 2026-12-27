@@ -99,16 +99,16 @@ h1, h2, h3, h4, h5, h6 {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
-.custom-cake-slice ellipse { transform-box: fill-box; transform-origin: center; }
+:is(.custom-cake-slice, .custom-option-icon) > ellipse { transform-box: fill-box; transform-origin: center; }
 @keyframes custom-slice-shadow {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(.78, .8); opacity: .65; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .custom-cake-slice[data-bobbing] .custom-cake-slice-body {
+  :is(.custom-cake-slice, .custom-option-icon)[data-bobbing] .custom-art-body {
     animation: custom-slice-bob 1.6s ease-in-out infinite;
   }
-  .custom-cake-slice[data-bobbing] ellipse {
+  :is(.custom-cake-slice, .custom-option-icon)[data-bobbing] > ellipse {
     animation: custom-slice-shadow 1.6s ease-in-out infinite;
   }
 }
@@ -133,8 +133,11 @@ h1, h2, h3, h4, h5, h6 {
 .custom-extras { margin-top: 24px; }
 .custom-extras legend span { font-weight: 400; }
 .custom-extras > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.custom-choice-face svg:not(.custom-cake-slice), .custom-decoration-note svg { width: 30px; height: 30px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
-.custom-extras svg, .custom-decoration-note svg { color: #b47c61; }
+.custom-option-icon { width: 30px; height: 30px; flex-shrink: 0; }
+.custom-inscription .custom-choice-face { flex-direction: row; gap: 10px; }
+.custom-inscription small { margin-top: 4px; }
+.custom-decoration-note svg { width: 30px; height: 30px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.custom-decoration-note svg { color: #b47c61; }
 .custom-decoration-note { display: flex; align-items: center; gap: 14px; margin: 20px 0 0; padding: 12px; background: #f4eadf; font-size: 14px; }
 .custom-delivery { display: grid; gap: 14px; margin-bottom: 20px; }
 .custom-delivery .custom-choice-face { flex-direction: row; justify-content: flex-start; gap: 18px; text-align: left; padding: 18px 20px; }
