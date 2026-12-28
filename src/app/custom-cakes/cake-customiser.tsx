@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { ChoiceArt, OptionIcon } from "./choice-art";
+import CakePreview from "./cake-preview";
 import { customCakeColours as colours, flavourMenus, categories, sizes, dietarySupplement } from "./cake-options";
 
 // Sample prices only. Replace with the bakery's confirmed price list before ordering goes live.
@@ -101,10 +102,10 @@ export default function CakeCustomiser() {
       <Step number={4} title="Personalisation" hint="Add your personal touches.">
         <div className="custom-personalisation">
           <div className="custom-personalisation-top">
-            <label className="custom-choice custom-inscription"><input type="checkbox" name="inscription" checked={selection.inscription} onChange={event => { setSelection(previous => ({ ...previous, inscription: event.target.checked, message: event.target.checked ? previous.message : "" })); setStatus(""); }} /><span className="custom-choice-face"><OptionIcon name="piping" /><span><strong>Hand piped inscription</strong><small>+{money(3.5)}</small></span></span></label>
+            <label className="custom-choice custom-inscription"><input type="checkbox" name="inscription" checked={selection.inscription} onChange={event => { setSelection(previous => ({ ...previous, inscription: event.target.checked, message: event.target.checked ? previous.message : "" })); setStatus(""); }} /><span className="custom-choice-face"><CakePreview icing={colours[selection.colour].colour} kind="inscription" message={selection.message} /><span><strong>Hand piped inscription</strong><small>+{money(3.5)}</small></span></span></label>
             {selection.inscription && <label className="custom-field">Message (optional)<span className="custom-message"><input name="message" maxLength={30} placeholder="e.g. Happy Birthday Akara!" value={selection.message} onChange={event => update("message", event.target.value)} /><span aria-hidden="true">{selection.message.length}/30</span></span></label>}
           </div>
-          <fieldset className="custom-extras"><legend>Add extras <span>(choose as many as you like)</span></legend><div>{extras.map(item => <label className="custom-choice" key={item.name}><input type="checkbox" name="extras" value={item.name} checked={selection.extras.includes(item.name)} onChange={event => update("extras", event.target.checked ? [...selection.extras, item.name] : selection.extras.filter(name => name !== item.name))} /><span className="custom-choice-face"><OptionIcon name={item.icon} /><span>{item.name}</span><small>+{money(item.price)}</small></span></label>)}</div></fieldset>
+          <fieldset className="custom-extras"><legend>Add extras <span>(choose as many as you like)</span></legend><div>{extras.map(item => <label className="custom-choice" key={item.name}><input type="checkbox" name="extras" value={item.name} checked={selection.extras.includes(item.name)} onChange={event => update("extras", event.target.checked ? [...selection.extras, item.name] : selection.extras.filter(name => name !== item.name))} /><span className="custom-choice-face"><CakePreview icing={colours[selection.colour].colour} kind={item.icon} /><span>{item.name}</span><small>+{money(item.price)}</small></span></label>)}</div></fieldset>
           <p className="custom-decoration-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18M5 22V12h14v10M5 16c2 3 3-3 5 0s3-3 5 0 3-2 4 0M8 12V8m4 4V6m4 6V8M8 5V3m4 0V1m4 4V3" /></svg>Your {size.inches}″ cake will be decorated to suit the size.</p>
         </div>
       </Step>

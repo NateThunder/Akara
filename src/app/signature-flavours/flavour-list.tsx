@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { flavourMenus } from "../custom-cakes/cake-options";
 import { signatureCatalogue } from "./catalogue";
+import FlavourReveals from "./flavour-reveals";
 
 type Slug = (typeof signatureCatalogue)[number][0];
 type Layer = [label: string, arrow: string];
@@ -10,9 +11,9 @@ type Layer = [label: string, arrow: string];
 // follow that cake's actual sponge, filling and frosting as the figure scales.
 const layers: Record<Slug, Layer[]> = {
   creamvictoria: [
-    ["Swiss meringue buttercream", "M130 169 Q134 261 257 325"],
-    ["Mascarpone cream", "M894 174 Q890 268 771 293"],
-    ["Stewed raspberry compote", "M568 572 Q559 486 433 460"],
+    ["Swiss meringue buttercream", "M130 169 Q149 257 296 288"],
+    ["Mascarpone cream", "M894 174 Q869 253 728 261"],
+    ["Stewed raspberry compote", "M568 520 Q557 424 444 402"],
   ],
   "red-velvet-cake": [
     ["Buttermilk sponge", "M140 180 C129 260 189 313 303 335"],
@@ -63,6 +64,19 @@ const layers: Record<Slug, Layer[]> = {
   ],
 };
 
+const introductions: Record<Slug, string> = {
+  creamvictoria: "Pillowy vanilla sponge. Tastes like a cream scone dressed as a cake & every bite is pure bliss.",
+  "red-velvet-cake": "Just a hint of cocoa in that deep red sponge. The tangy vanilla frosting is worth licking the fork for.",
+  chocolateganachecake: "Deep cocoa sponge under a blanket of whipped ganache. The sort of chocolate cake that calls for cold milk.",
+  cerealsprinklecake: "Remember the sweet milk at the bottom of the cereal bowl? We baked it into a birthday cake.",
+  carrotcake: "Warm spice, plump raisins & the crunch of toasted walnuts. Best with a big mug of tea.",
+  passionfruitcoconutcake: "A little warmth from the cardamom, then a sharp burst of passionfruit. Look out for the macaroon crunch.",
+  blackforestcake: "Drag your fork through the dark chocolate & mascarpone. See if you can catch a black cherry on the way.",
+  gfearlgreyberry: "A pot of Earl Grey & a punnet of berries in one soft slice. The bergamot lingers after the last crumb.",
+  lemonlavenderblueberry: "Lemon curd with a proper pucker. Blueberries, soft cream & a whisper of lavender mellow it out.",
+  bananachocnutcaramel: "Banana cake with a hazelnut crunch. The secret to that salty-sweet caramel? A little miso.",
+};
+
 const posterOrder: Slug[] = [
   "creamvictoria", "red-velvet-cake", "chocolateganachecake", "cerealsprinklecake",
   "carrotcake", "passionfruitcoconutcake", "blackforestcake", "gfearlgreyberry",
@@ -80,9 +94,7 @@ function Flavour({ slug }: { slug: Slug }) {
   return (
     <article className="signature-flavour" id={`signature-${slug}`}>
       <h2><Link href={`/shop/${slug}`} prefetch={false}>{name}</Link></h2>
-      {featured && (
-        <p className="signature-intro">Pillowy vanilla sponge. Tastes like a cream scone dressed as a cake &amp; every bite is pure bliss.</p>
-      )}
+      <p className="signature-intro">{introductions[slug]}</p>
       <figure className="signature-layers" data-notes={notes.length}>
         <div className="signature-photo">
           <Image
@@ -102,7 +114,7 @@ function Flavour({ slug }: { slug: Slug }) {
             </marker>
           </defs>
           {notes.map(([label, arrow]) => (
-            <path key={label} d={arrow} markerEnd={`url(#tip-${slug})`} />
+            <path key={label} d={arrow} pathLength="1" markerEnd={`url(#tip-${slug})`} />
           ))}
         </svg>
         <figcaption>
@@ -121,8 +133,8 @@ function Flavour({ slug }: { slug: Slug }) {
 
 export default function SignatureFlavours() {
   return (
-    <div className="signature-flavour-list">
+    <FlavourReveals>
       {posterOrder.map((slug) => <Flavour key={slug} slug={slug} />)}
-    </div>
+    </FlavourReveals>
   );
 }

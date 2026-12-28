@@ -17,7 +17,6 @@ export default function SignatureFlavoursPage() {
       <main id="main-content" tabIndex={-1} className={`signature-page ${handwriting.variable}`}>
         <header className="signature-title">
           <h1>Flavours &amp; <em>Cake Layers</em></h1>
-          <p>Where every<br />bite feels<br />mouth fun!</p>
         </header>
         <SignatureFlavours />
         <Link className="signature-page-shop" href="/shop/all?category=Cakes">
