@@ -131,7 +131,6 @@
                          "price":  60,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -143,7 +142,6 @@
                          "price":  60,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -155,7 +153,6 @@
                          "price":  33,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -167,7 +164,6 @@
                          "price":  33,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -212,7 +208,7 @@
                          "price":  30,
                          "from":  true,
                          "categories":  [
-                                            "Cakes"
+                                            "Gluten Free Cakes"
                                         ]
                      },
                      {
@@ -223,7 +219,7 @@
                          "price":  30,
                          "from":  true,
                          "categories":  [
-                                            "Cakes"
+                                            "Gluten Free Cakes"
                                         ]
                      },
                      {
@@ -234,7 +230,7 @@
                          "price":  30,
                          "from":  true,
                          "categories":  [
-                                            "Cakes"
+                                            "Gluten Free Cakes"
                                         ]
                      },
                      {
@@ -245,7 +241,7 @@
                          "price":  30,
                          "from":  true,
                          "categories":  [
-                                            "Cakes"
+                                            "Gluten Free Cakes"
                                         ]
                      },
                      {
@@ -256,7 +252,7 @@
                          "price":  30,
                          "from":  true,
                          "categories":  [
-                                            "Cakes"
+                                            "Gluten Free Cakes"
                                         ]
                      },
                      {
@@ -267,7 +263,7 @@
                          "price":  30,
                          "from":  true,
                          "categories":  [
-                                            "Cakes"
+                                            "Gluten Free Cakes"
                                         ]
                      },
                      {
@@ -277,6 +273,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/8ae5f728-1727-4caf-b7f5-5e57ad2915a4/IMG_4482.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -288,6 +285,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/37e1389c-3b64-4ac5-98a6-54811fca264c/IMG_4480.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -299,6 +297,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/6241a74c-1ad5-4e37-8c1b-0313848f6c6e/IMG_4489.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -310,6 +309,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/39f8b4a5-3a9b-40cb-8ed6-c5e8ec442593/IMG_4487.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -321,6 +321,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/333dbb1c-0a45-49ad-a1bf-525950aef9ab/IMG_4484.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -332,6 +333,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/c04a85ac-da00-4042-b068-0bc99ecfa8c5/IMG_4481.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -344,7 +346,6 @@
                          "price":  33,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Vegan Cakes"
                                         ]
                      },
@@ -367,7 +368,6 @@
                          "price":  55,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -379,7 +379,6 @@
                          "price":  70,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -391,7 +390,6 @@
                          "price":  33,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gluten Free Cakes"
                                         ]
                      },
@@ -414,7 +412,6 @@
                          "price":  63,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Vegan Cakes"
                                         ]
                      },
@@ -458,6 +455,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/d67fe1a5-d2e8-429d-9589-19e542ac46af/IMG_4486.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -503,7 +501,6 @@
                          "price":  10,
                          "from":  true,
                          "categories":  [
-                                            "Cakes",
                                             "Gift Cards"
                                         ]
                      },
@@ -602,6 +599,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/f5c9c0e0-5926-4bfb-8628-59da89689d32/IMG_4485.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -624,6 +622,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/b509dff1-9a62-42b7-91b2-72d47ed12395/IMG_4488.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
@@ -635,6 +634,7 @@
                          "image":  "https://images.squarespace-cdn.com/content/v1/6366d85369d9695fc1011d77/271555d9-c3a1-4177-9891-6ec1ebdb3ea9/IMG_4483.png?format=750w",
                          "price":  30,
                          "from":  true,
+                         "signature":  true,
                          "categories":  [
                                             "Cakes"
                                         ]
