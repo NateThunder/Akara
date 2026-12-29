@@ -1839,7 +1839,7 @@ html.lenis, html.lenis body { height: auto; }
   color: inherit;
   margin: 0;
   text-align: left;
-  font-size: var(--heading-display-size);
+  font-size: calc(var(--heading-display-size) * 1.21);
   line-height: 1.08;
   letter-spacing: -.05em;
   word-spacing: .04em;
