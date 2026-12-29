@@ -93,8 +93,10 @@ function Flavour({ slug }: { slug: Slug }) {
 
   return (
     <article className="signature-flavour" id={`signature-${slug}`}>
-      <h2><Link href={`/shop/${slug}`} prefetch={false}>{name}</Link></h2>
-      <p className="signature-intro">{introductions[slug]}</p>
+      <div className="signature-copy">
+        <h2><Link href={`/shop/${slug}`} prefetch={false}>{name}</Link></h2>
+        <p className="signature-intro">{introductions[slug]}</p>
+      </div>
       <figure className="signature-layers" data-notes={notes.length}>
         <div className="signature-photo">
           <Image
