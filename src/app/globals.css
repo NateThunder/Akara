@@ -1836,7 +1836,7 @@ html.lenis, html.lenis body { height: auto; }
   margin: 0 auto clamp(2.5rem, 5vw, 5rem);
 }
 .signature-title h1 {
-  color: var(--brand-teal);
+  color: inherit;
   margin: 0;
   text-align: left;
   font-size: var(--heading-display-size);
