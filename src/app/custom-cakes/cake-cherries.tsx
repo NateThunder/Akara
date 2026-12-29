@@ -1,5 +1,5 @@
-﻿export default function CakeCherries() {
-  return <g transform="translate(-86 81)">
+﻿export default function CakeCherries({ sheet = false }: { sheet?: boolean }) {
+  return <g>
     <defs>
       <radialGradient id="maraschino-skin" cx=".64" cy=".26" r=".77">
         <stop stopColor="#ff635e" />
@@ -25,6 +25,16 @@
         <ellipse cx="7" cy="-14" rx="2.6" ry="1.4" fill="#fff4e8" />
       </g>
     </defs>
+    {sheet ? <>
+      {[-95, 95].map(y => <g key={y} transform={`translate(0 ${y})`}>
+        {[-222, -111, 0, 111, 222].map((x, index) =>
+          <g key={x} transform={`translate(${x} 10) scale(1.25)`}>
+            <use href="#cream-star" transform="scale(1.75)" />
+            <use href="#maraschino" />
+            <path d={index % 2 ? "M0 -6Q-3 -29 -24 -39" : "M0 -6Q4 -30 22 -40"} fill="none" stroke="#501321" strokeWidth="2.5" strokeLinecap="round" />
+          </g>)}
+      </g>)}
+    </> : <g transform="translate(-86 81)">
     <use href="#cream-star" x="-36" y="10" />
     <use href="#cream-star" x="35" y="-9" />
     <use href="#maraschino" x="-26" y="-14" />
@@ -37,5 +47,6 @@
       <path d="M25 15C24 -8 11 -51 34 -66" />
     </g>
     <path fill="#501321" d="M31 -63Q36 -74 40 -69Q41 -66 31 -63M49 -56Q57 -66 59 -60Q59 -57 49 -56" />
+    </g>}
   </g>;
 }
