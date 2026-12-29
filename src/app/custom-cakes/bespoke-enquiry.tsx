@@ -18,9 +18,8 @@ export default function BespokeEnquiry() {
 
   return <section className="bespoke-enquiry" aria-labelledby="bespoke-enquiry-heading">
     <div className="bespoke-enquiry-intro">
-      <Image className="bespoke-enquiry-photo" src="/custom-cakes.webp" width={540} height={540}
-        sizes="(min-width: 1124px) 500px, (min-width: 700px) 45vw, 100vw"
-        alt="Chocolate cake decorated with colourful flowers, fresh berries and slices of grapefruit" />
+      <Image className="bespoke-enquiry-photo" src="/signature-flavours/custom.webp" width={300} height={400} unoptimized
+        alt="Ivory buttercream cake topped with red, orange and yellow flowers" />
       <div className="bespoke-enquiry-copy">
         <p className="bespoke-enquiry-eyebrow">Bespoke cakes</p>
         <h2 id="bespoke-enquiry-heading">Tell us about your dream cake</h2>

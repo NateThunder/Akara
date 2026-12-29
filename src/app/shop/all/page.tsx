@@ -4,7 +4,7 @@ import HomeFooter from "../../home-footer";
 import Catalogue from "./catalogue";
 
 export const metadata: Metadata = {
-  title: "Shop all cakes & treats | Akara Bakery",
+  title: "Celebration Cakes | Akara Bakery",
   description: "Explore Akara Bakery's handmade cakes, cupcakes and gift cards. Baked in Glasgow, with vegan and gluten free options.",
 };
 
