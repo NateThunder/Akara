@@ -6,7 +6,12 @@ import CakePreview from "./cake-preview";
 import { customCakeColours as colours, flavourMenus, categories, shapes, sizesByShape } from "./cake-options";
 
 // Sample prices only. Replace with the bakery's confirmed price list before ordering goes live.
-const extras = [{ name: "Pack of Candles", price: 3, icon: "candle" }, { name: "Flowers", price: 15, icon: "flower" }, { name: "Fruit", price: 8, icon: "fruit" }, { name: "Maraschino Cherries", price: 4, icon: "cherries" }] as const;
+const extraOptions = [
+  { name: "Pack of Candles", icon: "candle", round: 3, Medium: 3, "Extra Large": 3 },
+  { name: "Flowers", icon: "flower", round: 15, Medium: 10, "Extra Large": 15 },
+  { name: "Fruit", icon: "fruit", round: 8, Medium: 8, "Extra Large": 15 },
+  { name: "Maraschino Cherries", icon: "cherries", round: 4, Medium: 7, "Extra Large": 12 },
+] as const;
 const money = (value: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(value);
 const storageKey = "akara-custom-cake-v2";
 type Selection = { shape: (typeof shapes)[number]; category: (typeof categories)[number]["id"]; inscription: boolean; flavour: number; size: number; colour: number; message: string; extras: string[]; delivery: string; date: string; time: string };
@@ -33,7 +38,7 @@ function validSaved(value: unknown): value is Selection {
   const s = value as Selection;
   return categories.some(item => item.id === s.category) && Number.isInteger(s.flavour) && !!flavourMenus[s.category][s.flavour] && Number.isInteger(s.size) && shapes.includes(s.shape) && !!sizesByShape[s.shape][s.size] && Number.isInteger(s.colour) && !!colours[s.colour]
     && typeof s.inscription === "boolean" && typeof s.message === "string" && s.message.length <= 30 && (s.inscription || s.message === "")
-    && Array.isArray(s.extras) && s.extras.every(name => extras.some(extra => extra.name === name))
+    && Array.isArray(s.extras) && s.extras.every(name => extraOptions.some(extra => extra.name === name))
     && ["Collection", "Local delivery"].includes(s.delivery) && typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && timeSlots.includes(s.time);
 }
 
@@ -66,6 +71,8 @@ export default function CakeCustomiser() {
   const flavour = flavours[selection.flavour];
   const sizes = sizesByShape[selection.shape];
   const size = sizes[selection.size];
+  const tier = size.label === "Medium" || size.label === "Extra Large" ? size.label : "round";
+  const extras = extraOptions.map(option => ({ ...option, price: option[tier] }));
   const supplement = selection.category === "standard" ? 0 : size.supplement;
   const schedule = [
     selection.date && new Date(selection.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),

@@ -1,4 +1,4 @@
-﻿export default function CakeFruit({ sheet = false }: { sheet?: boolean }) {
+export default function CakeFruit({ sheet = false }: { sheet?: boolean }) {
   return <g>
     <defs>
       <radialGradient id="blueberry-skin" cx=".34" cy=".26" r=".73">
@@ -33,15 +33,19 @@
       </g>
     </defs>
     {sheet ? <>
-      {[0, 180].map(angle => <g key={angle} transform={`rotate(${angle}) translate(0 -96)`}>
-        {[-211, -106, 0, 106, 211].map((x, index) =>
-          <g key={x} transform={`translate(${x} 0)`}>
-            <use href="#blueberry" x="-34" y="-15" />
-            <use href="#raspberry" x="35" y="-6" />
-            <use href="#blueberry" x="26" y="21" />
-            <use href="#strawberry" transform={index % 2 ? "rotate(22) scale(1.2)" : "rotate(-25) scale(1.2)"} />
-          </g>)}
-      </g>)}
+      {[0, 180].map(angle =>
+        <g key={angle} transform={`rotate(${angle}) translate(-212 -83)`}>
+          <use href="#blueberry" x="-24" y="-25" />
+          <use href="#blueberry" x="99" y="-33" />
+          <use href="#blueberry" x="-24" y="56" />
+          <use href="#raspberry" transform="translate(-23 83) rotate(16)" />
+          <use href="#blueberry" x="54" y="1" />
+          <use href="#strawberry" transform="translate(71 -24) rotate(28) scale(.92)" />
+          <use href="#raspberry" transform="translate(36 -18) rotate(25)" />
+          <use href="#raspberry" transform="translate(-18 26) rotate(-18)" />
+          <use href="#blueberry" x="23" y="15" />
+          <use href="#strawberry" transform="rotate(-35) scale(1.16)" />
+        </g>)}
     </> : <>
     <use href="#blueberry" transform="translate(-22 -121) scale(.86)" />
     <use href="#blueberry" transform="translate(-70 -105)" />
