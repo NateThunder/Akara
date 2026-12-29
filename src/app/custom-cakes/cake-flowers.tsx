@@ -22,7 +22,7 @@ function Bloom({ tone, layers, count, width }: {
   </g>;
 }
 
-export default function CakeFlowers() {
+export default function CakeFlowers({ sheet = false }: { sheet?: boolean }) {
   return <g>
     <defs>
       {Object.entries(petals).map(([tone, [base, mid, edge]]) =>
@@ -38,6 +38,20 @@ export default function CakeFlowers() {
       <g id="button-bloom"><Bloom tone="dahlia" layers={6} count={22} width={.72} /></g>
       <g id="white-bloom"><Bloom tone="ivory" layers={3} count={16} width={.85} /></g>
     </defs>
+    {sheet ? <>
+      {[0, 180].map(angle => <g key={angle} transform={`rotate(${angle}) translate(-204 -77)`}>
+        <use href="#flower-leaf" transform="translate(-19 36) rotate(202)" />
+        <use href="#flower-leaf" transform="translate(88 -33) rotate(90)" />
+        <use href="#flower-leaf" transform="translate(54 -17) rotate(125)" />
+        <use href="#flower-leaf" transform="translate(-22 -21) rotate(-43)" />
+        <use href="#white-bloom" transform="translate(-27 72) scale(.65)" />
+        <use href="#white-bloom" transform="translate(102 -21) scale(.51)" />
+        <use href="#button-bloom" transform="translate(59 -22) scale(.79)" />
+        <Bloom tone="gerbera" layers={3} count={24} width={1.04} />
+        <use href="#button-bloom" transform="scale(.45)" />
+        <circle r="10" fill="#1d0810" />
+      </g>)}
+    </> : <>
     {[
       [-38,-124,8],[-28,-127,49],[-29,-124,110],[-81,-102,-15],
       [-123,-45,-15],[-115,-36,-57],[-112,38,-34],[-78,95,193],
@@ -61,5 +75,6 @@ export default function CakeFlowers() {
         <path key={i} transform={`rotate(${i * 137}) scale(${(.86 ** i).toFixed(5)})`} fill="url(#petal-rose)"
           d="M-38 6Q-48 -25 -21 -34Q6 -52 33 -24Q42 -12 34 7C16 -29 -25 -25 -38 6" />)}
     </g>
+    </>}
   </g>;
 }

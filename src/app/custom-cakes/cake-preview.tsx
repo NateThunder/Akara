@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 ﻿import CandlePack from "./cake-candles";
 import CakeCherries from "./cake-cherries";
 import CakeFruit from "./cake-fruit";
@@ -5,7 +6,8 @@ import CakeFlowers from "./cake-flowers";
 
 type PreviewKind = "candle" | "flower" | "fruit" | "cherries" | "inscription";
 
-export default function CakePreview({ icing, kind, message }: {
+export default function CakePreview({ icing, kind, message, sheet }: {
+  sheet: boolean;
   icing: string;
   kind: PreviewKind;
   message?: string;
@@ -13,6 +15,19 @@ export default function CakePreview({ icing, kind, message }: {
   if (kind === "candle") return <CandlePack />;
 
   const inscription = message?.trim() || "Happy Birthday!";
+  if (sheet) return (
+    <span className="cake-preview sheet-preview" style={{ "--cake-swatch": icing } as CSSProperties} aria-hidden="true">
+      <svg viewBox="-285 -154 570 308">
+        {kind === "flower" && <CakeFlowers sheet />}
+        {kind === "fruit" && <CakeFruit sheet />}
+        {kind === "cherries" && <CakeCherries sheet />}
+        {kind === "inscription" && <foreignObject x="-230" y="-96" width="460" height="192">
+          <span className="cake-inscription" style={{ fontSize: inscription.length > 24 ? 38 : 52 }}>{inscription}</span>
+        </foreignObject>}
+      </svg>
+    </span>
+  );
+
   return (
     <svg className="cake-preview" viewBox="-180 -180 360 360" aria-hidden="true">
       <defs>

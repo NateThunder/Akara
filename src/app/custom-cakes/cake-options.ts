@@ -51,13 +51,19 @@ export const flavourMenus = {
 } satisfies Record<string, Flavour[]>;
 
 // Existing sample base prices retained; the new 4-inch base price awaits confirmation.
-export const sizes = [
-  { inches: 4, serves: "2–3", price: null },
-  { inches: 6, serves: "6–8", price: 85 },
-  { inches: 8, serves: "10–20", price: 110 },
-  { inches: 10, serves: "20–30", price: 140 },
-] as const;
-export const dietarySupplement = { 4: 2, 6: 5, 8: 5, 10: 7 } as const;
+export const shapes = ["Round", "Sheet Cake"] as const;
+export const sizesByShape = {
+  Round: [
+    { label: "4″", serves: "2–3", price: null, supplement: 2 },
+    { label: "6″", serves: "6–8", price: 85, supplement: 5 },
+    { label: "8″", serves: "10–20", price: 110, supplement: 5 },
+    { label: "10″", serves: "20–30", price: 140, supplement: 7 },
+  ],
+  "Sheet Cake": [
+    { label: "Medium", serves: "up to 40", price: 170, supplement: 5 },
+    { label: "Extra Large", serves: "up to 80", price: 335, supplement: 7 },
+  ],
+} as const;
 
 // Scoped to the custom builder; existing shop colour options remain unchanged.
 export const customCakeColours = [

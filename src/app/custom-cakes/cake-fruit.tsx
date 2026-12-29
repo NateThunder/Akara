@@ -1,4 +1,4 @@
-﻿export default function CakeFruit() {
+﻿export default function CakeFruit({ sheet = false }: { sheet?: boolean }) {
   return <g>
     <defs>
       <radialGradient id="blueberry-skin" cx=".34" cy=".26" r=".73">
@@ -32,6 +32,17 @@
           </g>)}
       </g>
     </defs>
+    {sheet ? <>
+      {[0, 180].map(angle => <g key={angle} transform={`rotate(${angle}) translate(0 -96)`}>
+        {[-211, -106, 0, 106, 211].map((x, index) =>
+          <g key={x} transform={`translate(${x} 0)`}>
+            <use href="#blueberry" x="-34" y="-15" />
+            <use href="#raspberry" x="35" y="-6" />
+            <use href="#blueberry" x="26" y="21" />
+            <use href="#strawberry" transform={index % 2 ? "rotate(22) scale(1.2)" : "rotate(-25) scale(1.2)"} />
+          </g>)}
+      </g>)}
+    </> : <>
     <use href="#blueberry" transform="translate(-22 -121) scale(.86)" />
     <use href="#blueberry" transform="translate(-70 -105)" />
     <use href="#raspberry" transform="translate(-81 -79) rotate(24)" />
@@ -53,5 +64,6 @@
     <use href="#strawberry" transform="translate(-111 -53) rotate(-12) scale(.83)" />
     <use href="#strawberry" transform="translate(-63 -30) rotate(16)" />
     <use href="#strawberry" transform="translate(-55 69) rotate(-42) scale(.98)" />
+    </>}
   </g>;
 }
