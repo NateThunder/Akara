@@ -17,7 +17,7 @@ export default function Home() {
           <h1 id="joy-heading">Our cake<br /> philosophy<br /> is <em>joy.</em></h1>
           <p>Extraordinary cakes. Unexpected flavours.<br />Made with a little imagination in Dennistoun, Glasgow.</p>
           <a className="hero-button hero-button-primary home-flavour-link" href="#home-signature-flavours">
-            Discover our signature flavours <span aria-hidden="true">&rarr;</span>
+            Discover our signature flavours
           </a>
         </div>
         <div className="editorial-hero-photo"><img src="/Carosel3/bannerhero1.webp" alt="Handmade celebration cakes with chocolate and berry buttercream, fresh fruit and piped decorations" width={1672} height={941} fetchPriority="high" /></div>
@@ -37,7 +37,7 @@ export default function Home() {
                   <div className="favourite-caption">
                     <h3>{name}</h3>
                     <p>{description}</p>
-                    <span className="favourite-shop">{action} <span aria-hidden="true">&rarr;</span></span>
+                    <span className="favourite-shop">{action}</span>
                   </div>
                 </a>
               </article>
@@ -51,7 +51,7 @@ export default function Home() {
             <h2 id="home-intro-heading">Because life&apos;s sweetest moments deserve <em>extraordinary flavour,</em> effortless beauty &amp; overflowing <em>joy.</em></h2>
             <p>We are based in the heart of Dennistoun in Glasgow. Here, you can order your celebration cakes, enquire about wedding cakes or come by the bakery for a slice of our cake specials and a cup of coffee.</p>
             <a className="hero-button hero-button-primary home-flavour-link" href="/signature-flavours">
-              Explore our flavours <span aria-hidden="true">&rarr;</span>
+              Explore our flavours
             </a>
           </div>
           <div className="editorial-slice-image home-slice-photo">

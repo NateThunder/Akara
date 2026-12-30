@@ -36,7 +36,7 @@ export function EnquiryBanner({ href = "/contact" }: { href?: string }) {
           <p>We&apos;d love to create the perfect cake for your occasion.<br />Get in touch to discuss your ideas.</p>
         </div>
         <a className="enquiry-button" href={href}>
-          Enquire now <span aria-hidden="true">&rarr;</span>
+          Enquire now
         </a>
       </div>
     </section>

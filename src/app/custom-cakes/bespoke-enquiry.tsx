@@ -45,7 +45,7 @@ export default function BespokeEnquiry() {
       {fulfilment === "Delivery" && <label className="bespoke-enquiry-wide">Delivery address *<textarea name="address" autoComplete="street-address" rows={3} required maxLength={500} /></label>}
       <label className="bespoke-enquiry-wide">Design details (optional)<textarea name="designDetails" rows={5} maxLength={3000} placeholder="Colours, decorations, occasion, or anything you would like us to know" /></label>
       <label className="bespoke-enquiry-wide">Inspiration image (optional)<input name="inspiration" type="file" accept="image/png,image/jpeg,image/webp,image/avif" onChange={event => setImageName(event.target.files?.[0]?.name || "")} /><small>{imageName || "Choose a JPG, PNG, WebP or AVIF image."}</small></label>
-      <button type="submit">Preview enquiry <span aria-hidden="true">→</span></button>
+      <button type="submit">Preview enquiry</button>
       <p className="bespoke-enquiry-status" role="status">{status}</p>
     </form>
   </section>;
