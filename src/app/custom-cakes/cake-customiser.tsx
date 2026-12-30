@@ -173,7 +173,7 @@ export default function CakeCustomiser() {
         <span>{total === null ? "Cake price" : "Sample total"}</span>
         <strong>{!flavour ? "Coming soon" : total === null ? "On enquiry" : money(total)}</strong>
       </div>
-      <button type="submit" disabled={!flavour}>Save my cake <span aria-hidden="true">→</span></button>
+      <button type="submit" disabled={!flavour}>Save my cake</button>
       <p className="custom-pricing-note">Prices are estimates. Saving keeps your cake on this device without placing an order.</p>
       <p className="custom-save-status" role="status">{status}</p>
     </section>

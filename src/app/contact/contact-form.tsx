@@ -30,7 +30,7 @@ export default function ContactForm() {
           <textarea id="contact-message" name="message" rows={6} required maxLength={5000} />
         </div>
         <p className="contact-form-note" id="contact-form-note">Online enquiries are coming soon. For now, please email <a href="mailto:orders@akarabakery.co.uk">orders@akarabakery.co.uk</a>.</p>
-        <button className="contact-form-submit" type="submit">Send message <span aria-hidden="true">&rarr;</span></button>
+        <button className="contact-form-submit" type="submit">Send message</button>
         <p className="contact-form-status" role="status">{attempted ? "Your message has not been sent. Please email us directly while online enquiries are being set up." : ""}</p>
       </form>
     </section>

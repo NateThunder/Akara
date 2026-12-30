@@ -28,12 +28,8 @@ export default function StoryMotion({ children }: { children: ReactNode }) {
           const progress = Math.max(-1, Math.min(1,
             (viewport / 2 - (rect.top + rect.height / 2)) / ((viewport + rect.height) / 2),
           ));
-          const isHero = photo.classList.contains("story-hero-photo");
-          const isPortrait = photo.classList.contains("story-founder-photo");
-          photo.style.setProperty("--story-drift", `${progress * rect.height * (isHero ? 0.2 : isPortrait ? 0.02 : 0.075)}px`);
-          if (isHero) {
-            photo.style.setProperty("--story-wordmark-drift", `${-Math.max(0, progress) * rect.height * 0.12}px`);
-          }
+          const drift = photo.classList.contains("story-founder-photo") ? 0.02 : 0.075;
+          photo.style.setProperty("--story-drift", `${progress * rect.height * drift}px`);
         });
       };
       const schedule = () => {
@@ -60,7 +56,6 @@ export default function StoryMotion({ children }: { children: ReactNode }) {
         delete main.dataset.motion;
         photos.forEach((photo) => {
           photo.style.removeProperty("--story-drift");
-          photo.style.removeProperty("--story-wordmark-drift");
         });
         copy.forEach((element) => element.classList.remove("story-revealed"));
       };

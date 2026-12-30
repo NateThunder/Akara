@@ -46,7 +46,7 @@ export default function HeroCarousel() {
         <h1>A little<br />slice of <em>joy.</em></h1>
         <p className="hero-description">Big days. Small wins. Just-because Tuesdays.<br />There’s always a reason for cake.</p>
         <div className="hero-actions">
-          <a className="hero-button hero-button-primary" href="/shop/all">Find your happy cake <span aria-hidden="true">↗</span></a>
+          <a className="hero-button hero-button-primary" href="/shop/all">Find your happy cake</a>
         </div>
         <p className="hero-handmade">Handmade in Glasgow</p>
       </div>
