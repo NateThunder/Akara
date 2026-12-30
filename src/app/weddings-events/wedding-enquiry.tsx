@@ -1,0 +1,79 @@
+"use client";
+
+import type { FormEvent } from "react";
+
+const inbox = "orders@akarabakery.co.uk";
+
+function openEnquiryDraft(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const date = String(fields.get("date")).split("-").reverse().join("/");
+  const subject = `${fields.get("event")} cake enquiry – ${date}`;
+  const body = [
+    `Name: ${fields.get("firstName")} ${fields.get("lastName")}`,
+    `Email: ${fields.get("email")}`,
+    `Event: ${fields.get("event")}`,
+    `Date: ${date}`,
+    `Guests: ${fields.get("guests")}`,
+    `Venue: ${fields.get("venue") || "To be confirmed"}`,
+    "",
+    fields.get("message"),
+  ].join("\r\n");
+  window.location.href = `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export default function WeddingEnquiry() {
+  return (
+    <section className="wedding-enquiry" aria-labelledby="wedding-enquiry-heading">
+      <h2 id="wedding-enquiry-heading">Enquire About <em>Your Cake</em></h2>
+      <form action={`mailto:${inbox}`} method="post" encType="text/plain" onSubmit={openEnquiryDraft} aria-describedby="wedding-email-note">
+        <label>
+          <span>First Name <b aria-hidden="true">*</b></span>
+          <input name="firstName" autoComplete="given-name" required maxLength={80} />
+        </label>
+        <label>
+          <span>Last Name <b aria-hidden="true">*</b></span>
+          <input name="lastName" autoComplete="family-name" required maxLength={80} />
+        </label>
+        <label className="wedding-wide">
+          <span>Email <b aria-hidden="true">*</b></span>
+          <input name="email" type="email" autoComplete="email" required maxLength={254} />
+        </label>
+        <label>
+          <span>Event Type <b aria-hidden="true">*</b></span>
+          <select name="event" required>
+            <option>Wedding</option>
+            <option>Engagement</option>
+            <option>Anniversary</option>
+            <option>Birthday</option>
+            <option>Corporate event</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          <span>Event Date <b aria-hidden="true">*</b></span>
+          <input name="date" type="date" required />
+        </label>
+        <label>
+          <span>Number of Guests <b aria-hidden="true">*</b></span>
+          <input name="guests" type="number" min="1" step="1" required />
+        </label>
+        <label>
+          <span>Venue (optional)</span>
+          <input name="venue" maxLength={180} />
+        </label>
+        <label className="wedding-wide">
+          Message
+          <textarea name="message" rows={5} maxLength={1500}
+            placeholder="Tell us about your vision, theme, flavours or any special requests..." />
+        </label>
+        <button className="contact-form-submit wedding-wide" type="submit" aria-describedby="wedding-email-note">
+          Send Enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p className="wedding-wide" id="wedding-email-note">
+          This opens a draft in your email app. Send it there or email <a href={`mailto:${inbox}`}>{inbox}</a> directly.
+        </p>
+      </form>
+    </section>
+  );
+}
