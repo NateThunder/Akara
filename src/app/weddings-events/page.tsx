@@ -13,7 +13,7 @@ export default function WeddingsPage() {
     <>
       <main id="main-content" tabIndex={-1} className="wedding-page">
         <header className="wedding-intro">
-          <h1>Wedding Cakes <em>&amp; Celebrations</em></h1>
+          <h1>Wedding Cakes &amp; Celebrations</h1>
           <p>Bespoke, flavourful cakes for weddings and special events, made with care and creativity.</p>
         </header>
         <div className="wedding-layout">
