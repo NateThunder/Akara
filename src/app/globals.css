@@ -268,7 +268,7 @@ html { scroll-padding-top: var(--site-header-height, 0px); }
 .contact-page a:focus-visible, .footer-links a[href]:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 5px; }
 .contact-page .enquiry-button { text-decoration: none; }
 .contact-page .enquiry-button:focus-visible { outline-color: var(--brand-teal); }
-.footer-links a[href] { display: inline-flex; align-items: center; min-height: 24px; color: inherit; text-underline-offset: 4px; }
+.footer-links a[href] { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
 @media (max-width: 700px) {
   .contact-form-row { grid-template-columns: 1fr; gap: 0; }
   .contact-layout { grid-template-columns: 1fr; }
@@ -910,33 +910,37 @@ body {
 }
 .enquiry-botanical-left { left: 0; transform: rotate(-12deg); }
 .enquiry-botanical-right { right: 0; transform: scaleX(-1) rotate(-12deg); }
-.site-footer { padding: 40px clamp(24px, 6vw, 96px) 18px; border-top: 1px solid var(--brand-teal); background: var(--brand-teal); color: #fff; }
-.home-main + .site-footer { border-top: 0; }
+.site-footer { padding: 32px clamp(20px, 5vw, 88px) 20px; background: var(--brand-teal); color: white; }
 .footer-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr .75fr;
-  gap: 48px;
-  max-width: 1120px;
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px 16px;
+  max-width: 1160px;
+  margin-inline: auto;
 }
 .footer-brand { align-self: center; justify-self: start; }
-.footer-brand img {
-  display: block;
-  width: 208px;
-  height: 156px;
-  object-fit: contain;
-  filter: none;
-}
-.site-footer h2 { margin: 0 0 20px; font-size: 11px; font-weight: 650; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; }
+.footer-brand img { display: block; width: clamp(108px, 32vw, 156px); max-width: 100%; height: auto; }
+.site-footer h2 { margin: 0 0 10px; font-family: var(--font-navigation), sans-serif !important; font-size: 14px; font-weight: 600 !important; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
 .footer-links ul { margin: 0; padding: 0; list-style: none; }
-.footer-links li { font-size: 11px; line-height: 1.8; }
+.footer-links li { display: flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.4; }
+.footer-social { grid-area: 1 / 2; align-self: center; }
 .footer-social-icons { display: flex; gap: 8px; }
-.footer-social-icons a { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #d2d6cc; border-radius: 50%; }
+.footer-social-icons a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d2d6cc; border-radius: 50%; }
 .footer-social-icons svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .footer-social-icons .social-fill { fill: currentColor; stroke: none; }
 .footer-brand:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
 .site-footer a[href]:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; box-shadow: 0 0 0 5px var(--site-background); }
-.footer-copyright { margin: 36px 0 0; text-align: center; font-size: 10px; line-height: 1.6; color: inherit; }
+.footer-copyright { margin: 24px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: inherit; }
+@media (min-width: 768px) {
+  .footer-inner { grid-template-columns: 1.1fr .8fr 1.25fr auto; gap: clamp(20px, 4vw, 64px); }
+  .footer-brand img { width: clamp(136px, 15vw, 184px); }
+  .footer-social { grid-area: auto; align-self: start; }
+  .footer-social-icons { padding-top: 6px; }
+  .footer-links li { font-size: 16px; }
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .footer-links li, .footer-links a[href] { min-height: 32px; }
+}
 @media (max-width: 1100px) {
   .enquiry-inner { margin-inline: 12%; }
   .enquiry-botanical { width: 150px; opacity: .25; }
@@ -946,13 +950,6 @@ body {
   .enquiry-inner p { font-size: 13px; }
   .enquiry-botanical-left { display: none; }
   .enquiry-botanical-right { right: -36px; opacity: .2; }
-  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
-  .footer-brand { grid-column: 1 / -1; }
-  .footer-brand img { width: 171.6px; height: 124.8px; }
-  .footer-social { grid-column: 1 / -1; }
-  .footer-social-icons a { width: 44px; height: 44px; }
-  .footer-links li { line-height: 2.2; }
-  .site-footer h2 { margin-bottom: 14px; }
 }
 
 /* Shared paper surface for the page and its cream sections. */
@@ -1419,14 +1416,6 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
   .product-accordion summary { min-height: 44px; font-size: 16px; }
   .product-back { min-height: 44px; font-size: 14px; }
   .enquiry-inner { margin-inline: 0; }
-  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
-  .footer-brand, .footer-social { grid-column: 1 / -1; }
-  .footer-brand img { width: 171.6px; height: 124.8px; }
-  .footer-links { min-width: 0; }
-  .footer-links li { font-size: 14px; overflow-wrap: anywhere; }
-  .footer-links a[href] { min-height: 44px; }
-  .footer-social-icons a { width: 44px; height: 44px; }
-  .footer-copyright { margin-top: 16px; text-align: left; font-size: 12px; }
 }
 
 /* Native modal supplies an inert backdrop and contains keyboard focus. */
@@ -1434,12 +1423,12 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
 .mobile-drawer::backdrop { background: rgb(30 35 30 / 40%); }
 .mobile-drawer[open] { animation: drawer-enter 220ms ease-out; }
 .drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; }
-.drawer-heading > span { font: 400 26px/1.2 var(--font-display); }
+.drawer-heading .drawer-logo .site-logo { width: 84px; height: 84px; }
 .drawer-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 0; background: transparent; color: var(--brand-teal); cursor: pointer; }
 .drawer-close svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .drawer-close:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
-.mobile-drawer .drawer-nav { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; padding: 16px 0; border-top: 1px solid #ded8ce; width: 100%; }
-.mobile-drawer .drawer-nav a { min-height: 48px; white-space: normal; font-family: var(--font-navigation), Arial, sans-serif; font-size: 13px; }
+.mobile-drawer .drawer-nav { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; padding: 8px 0; border: 0; width: 100%; }
+.mobile-drawer .drawer-nav a { min-height: 48px; white-space: normal; font-family: var(--font-navigation), Arial, sans-serif; font-size: clamp(22px, 5.5vw, 25px); font-weight: 600; letter-spacing: .015em; color: var(--brand-teal); }
 @keyframes drawer-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .mobile-drawer[open] { animation: none; } }
 
