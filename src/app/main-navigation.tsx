@@ -8,7 +8,7 @@ const navigation = [
   { label: "Shop", href: "/shop/all", matchPath: "/shop" },
   { label: "Signature Flavours", href: "/signature-flavours" },
   { label: "Custom Cakes", href: "/custom-cakes" },
-  { label: "Weddings", href: "/contact?enquiry=wedding-cake" },
+  { label: "Weddings", href: "/weddings-events" },
   { label: "Our Story", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

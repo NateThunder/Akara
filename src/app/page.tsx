@@ -5,7 +5,7 @@ import HomeFlavourCarousel from "./home-flavour-carousel";
 const categories = [
   { name: "Celebration Cakes", image: "/signature-flavours/cerealsprinklecake.webp", alt: "Cereal Sprinkle Cake with vanilla buttercream and colourful sprinkles", href: "/shop/all?category=Cakes", description: "Hand-piped cakes for life's sweetest moments.", action: "Shop celebration cakes" },
   { name: "Custom Cakes", image: "/custom-cakes.webp", alt: "Square cake topped with colourful flowers and fresh fruit", href: "/custom-cakes", description: "Choose your flavour, colours and finishing touches.", action: "Explore custom cakes" },
-  { name: "Wedding Cakes", image: "/wedding-cake.webp", alt: "Tiered wedding cake decorated with fresh flowers", href: "/contact?enquiry=wedding-cake", description: "Bespoke designs for your wedding day.", action: "Enquire about wedding cakes" },
+  { name: "Wedding Cakes", image: "/wedding-cake.webp", alt: "Tiered wedding cake decorated with fresh flowers", href: "/weddings-events", description: "Bespoke designs for your wedding day.", action: "Enquire about wedding cakes" },
 ];
 
 export default function Home() {
