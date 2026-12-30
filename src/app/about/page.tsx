@@ -35,7 +35,7 @@ export default function AboutPage() {
 
         <section id="bakery-today" className="story-neighbourhood" aria-labelledby="story-neighbourhood-heading">
           <div className="story-welcome-copy">
-            <h2 id="story-neighbourhood-heading">Good bakes.<br /><em>A warm welcome.</em></h2>
+            <h2 id="story-neighbourhood-heading">Good bakes.<br />A warm welcome.</h2>
             <p className="story-body">At the heart of Akara is Lewa’s love of flavour. With her Nigerian heritage and Glasgow upbringing, she grew up appreciating both bold, striking flavours and the familiar comforts of home. Her approach to baking brings these worlds together, drawing inspiration from international flavours, childhood favourites and whatever happens to spark her curiosity.</p>
             <p className="story-body">She’s not afraid of an unexpected combination, but believes that a cake should be delicious first and interesting second.</p>
             <p className="story-body">Today, Akara continues to do what it set out to do all those years ago: make extraordinary cakes that taste every bit as good as they look.</p>

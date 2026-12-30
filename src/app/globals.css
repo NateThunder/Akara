@@ -241,19 +241,10 @@ html { scroll-padding-top: var(--site-header-height, 0px); }
 .contact-page { color: #44413b; }
 .contact-form-section { min-width: 0; padding: 40px 24px 48px; scroll-margin-top: 32px; }
 .contact-form-intro, .contact-form { width: 100%; max-width: 760px; margin-inline: auto; }
-.contact-form-intro h2 { margin: 0 0 16px; color: var(--text-teal); font-size: clamp(32px, 4vw, 44px); line-height: 1.15; }
+.contact-form-intro { text-align: center; }
+.contact-form-intro h2 { margin: 0 0 16px; color: var(--text-teal); font-size: var(--heading-display-size); line-height: 1.08; }
 .contact-form-intro p { margin: 0 0 32px; font-size: 16px; line-height: 1.8; }
-.contact-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.contact-form-field { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
-.contact-form-field label { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
-.contact-form-field label span { font-size: 12px; letter-spacing: .04em; }
-.contact-form-field input, .contact-form-field textarea { width: 100%; min-width: 0; padding: 14px; border: 1px solid #c9c2b7; border-radius: 0; background: #fffdf8; color: #44413b; font: inherit; font-size: 16px; line-height: 1.5; }
-.contact-form-field textarea { resize: vertical; min-height: 160px; }
-.contact-form-field input:focus-visible, .contact-form-field textarea:focus-visible, .contact-form-submit:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
-.contact-form-note, .contact-form-status { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
-.contact-form-note { margin: 0 0 24px; }
 .contact-form-submit { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 24px; border: 1px solid var(--brand-teal); border-radius: 0; background: var(--brand-teal); color: #fffdf8; font: inherit; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-.contact-form-status { margin: 16px 0 0; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--site-background); }
 .contact-copy { padding: clamp(40px, 5vw, 80px) clamp(24px, 6vw, 96px); animation: hero-arrive .8s ease-out both; }
 .contact-copy h1 { margin: 0 0 40px; color: var(--text-teal); }
@@ -270,7 +261,6 @@ html { scroll-padding-top: var(--site-header-height, 0px); }
 .contact-page .enquiry-button:focus-visible { outline-color: var(--brand-teal); }
 .footer-links a[href] { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
 @media (max-width: 700px) {
-  .contact-form-row { grid-template-columns: 1fr; gap: 0; }
   .contact-layout { grid-template-columns: 1fr; }
   .contact-copy { padding: 40px 24px; }
   .contact-copy h1 { margin-bottom: 30px; }
@@ -1270,7 +1260,7 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
 .story-welcome-copy { position: relative; z-index: 1; min-width: 0; padding: 48px 24px; }
 .story-welcome-photo { aspect-ratio: 4 / 3; }
 .story-welcome-photo img { object-position: 24% center; }
-.story-neighbourhood h2 { max-width: 16ch; margin: 0 0 24px; color: inherit; font: 400 clamp(40px, 5.5vw, 80px)/1.04 Georgia, serif; letter-spacing: -.04em; }
+.story-neighbourhood h2 { max-width: 16ch; margin: 0 0 24px; color: inherit; }
 .story-neighbourhood .story-body { max-width: 48ch; }
 .story-visit-details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 40px 24px; }
 .story-visit-details > div { min-width: 0; }
@@ -1363,7 +1353,6 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
     padding-top: 0;
   }
   .story-founder .story-display, .story-neighbourhood h2 { order: -1; margin-bottom: 32px; }
-  .story-neighbourhood h2 { font-size: clamp(48px, 13vw, 68px); line-height: 1.04; }
   .story-welcome-copy { margin-top: 0; padding-top: 40px; }
   .story-founder-photo::after {
     content: "";
@@ -1472,7 +1461,6 @@ a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 4px; }
   .shop-product-copy p { margin-top: auto; padding-top: 10px; }
   .shop-product-button { width: 100%; letter-spacing: .05em; }
   .shop-product-copy h2 a { display: inline-flex; align-items: center; min-height: 44px; }
-  .contact-form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 @media (max-width: 480px) {
@@ -1869,6 +1857,7 @@ html.lenis, html.lenis body { height: auto; }
   margin: 0 auto clamp(2.5rem, 5vw, 5rem);
 }
 .signature-title h1 {
+  font-weight: 700 !important;
   color: inherit;
   margin: 0;
   text-align: left;
@@ -2314,7 +2303,9 @@ html.lenis, html.lenis body { height: auto; }
 .shop-collection-heading h1,
 .product-information h1,
 .custom-cakes-heading h1,
-.contact-copy h1 {
+.contact-copy h1,
+.contact-form-intro h2,
+.story-neighbourhood h2 {
   font-size: var(--heading-display-size);
   font-weight: 700 !important;
   line-height: 1.08;
@@ -2387,12 +2378,11 @@ html.lenis, html.lenis body { height: auto; }
   line-height: 1.04;
   text-wrap: balance;
 }
-.wedding-intro h1 { font-size: clamp(2.75rem, 10.8vw, 4rem); }
-.wedding-intro h1 em { white-space: nowrap; }
+.wedding-intro h1 { font-size: clamp(2.75rem, 10.8vw, 4rem); font-weight: 700 !important; }
 .wedding-intro p {
   max-width: 74ch;
   margin: clamp(16px, 1.6vw, 24px) auto 0;
-  font: italic clamp(1.25rem, 2.15vw, 1.875rem)/1.3 var(--font-heading), Georgia, serif;
+  font: 400 clamp(1rem, 1.35vw, 1.25rem)/1.6 var(--font-navigation), Arial, sans-serif;
   text-wrap: balance;
 }
 .wedding-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 680px; margin-inline: auto; }
@@ -2433,14 +2423,14 @@ html.lenis, html.lenis body { height: auto; }
   border-bottom: 1px solid currentColor;
   font: 400 clamp(1.25rem, 2vw, 1.625rem)/1.2 var(--font-heading), Georgia, serif;
 }
-.wedding-view span, .wedding-enquiry button span { font: 400 1.55rem/1 var(--font-navigation), sans-serif; }
+.wedding-view span, .enquiry-form button span { font: 400 1.55rem/1 var(--font-navigation), sans-serif; }
 @media (prefers-reduced-motion: no-preference) {
   .wedding-outgoing { animation: wedding-fade 1.5s ease-in-out; }
-  .wedding-enquiry button, .wedding-gallery-actions button { transition: opacity .2s; }
+  .enquiry-form button, .wedding-gallery-actions button { transition: opacity .2s; }
 }
 @keyframes wedding-fade { from { opacity: 1; } to { opacity: 0; } }
 @media (hover: hover) {
-  .wedding-enquiry .contact-form-submit:hover, .wedding-gallery-actions button:hover { opacity: .8; text-decoration: none; }
+  .enquiry-form .contact-form-submit:hover, .wedding-gallery-actions button:hover { opacity: .8; text-decoration: none; }
 }
 html:has(.wedding-viewer[open]) { overflow: hidden; }
 .wedding-viewer {
@@ -2474,10 +2464,10 @@ html:has(.wedding-viewer[open]) { overflow: hidden; }
 
 .wedding-enquiry { min-width: 0; border-top: 1px solid #b9ac97; padding-top: 36px; }
 .wedding-enquiry h2 { margin-bottom: clamp(28px, 3.5vw, 48px); font-size: clamp(2.2rem, 6vw, 3rem); }
-.wedding-enquiry form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.wedding-enquiry label { display: grid; min-width: 0; gap: 7px; font-size: 1rem; font-weight: 500; }
-.wedding-enquiry b { color: #935927; font-weight: 500; }
-.wedding-enquiry :is(input, select, textarea) {
+.enquiry-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.enquiry-form label { display: grid; min-width: 0; gap: 7px; font-size: 1rem; font-weight: 500; }
+.enquiry-form b { color: #935927; font-weight: 500; }
+.enquiry-form :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
   min-height: 46px;
@@ -2488,15 +2478,16 @@ html:has(.wedding-viewer[open]) { overflow: hidden; }
   color: var(--readable-ink);
   font: 400 1rem/1.45 var(--font-navigation), sans-serif;
 }
-.wedding-enquiry textarea { resize: vertical; }
-.wedding-enquiry textarea::placeholder { color: #67625b; }
-.wedding-wide { grid-column: 1 / -1; }
-.wedding-enquiry button { min-height: 56px; gap: 14px; margin-top: 8px; font-weight: 600; }
-.wedding-enquiry p { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
-#wedding-email-note { text-align: center; }
-.wedding-enquiry a { color: var(--brand-teal); text-underline-offset: 3px; }
+.enquiry-form textarea { resize: vertical; }
+.enquiry-form textarea::placeholder { color: #67625b; }
+.enquiry-wide { grid-column: 1 / -1; }
+.enquiry-form button { min-height: 56px; gap: 14px; margin-top: 8px; font-weight: 600; }
+.enquiry-form p { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.enquiry-note { text-align: center; }
+.enquiry-form :is(input, select, textarea, button, a):focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 3px; }
+.enquiry-form a { color: var(--brand-teal); text-underline-offset: 3px; }
 @media (min-width: 560px) {
-  .wedding-enquiry form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(16px, 2vw, 28px); }
+  .enquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(16px, 2vw, 28px); }
 }
 @media (min-width: 700px) {
   .wedding-intro h1 { font-size: clamp(3.5rem, 6.1vw, 5.75rem); }
