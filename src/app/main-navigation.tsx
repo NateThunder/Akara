@@ -98,7 +98,9 @@ export default function MainNavigation() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }}>
       <div className="drawer-heading">
-        <span>Explore Akara</span>
+        <span className="site-logo-art drawer-logo">
+          <img className="site-logo" src="/Video/logo3.webp" alt="Akara Bakery" width={480} height={490} />
+        </span>
         <button type="button" className="drawer-close" aria-label="Close menu" onClick={closeDrawer}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
         </button>
