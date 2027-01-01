@@ -1,6 +1,6 @@
 import { siteSettings } from "./site-settings";
 
-const quickLinks = [{ label: "Shop", href: "/shop/all" }, { label: "Our Story", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "FAQs", href: "/#faqs" }];
+const quickLinks = [{ label: "Shop", href: "/shop/all" }, { label: "Our Story", href: "/about" }, { label: "Find Us", href: "/contact" }, { label: "FAQs", href: "/#faqs" }];
 const information = ["Collection & Delivery", "Ingredients & Allergens", "Terms & Conditions", "Privacy Policy"];
 
 function BotanicalBranch({ className }: { className: string }) {

@@ -18,10 +18,9 @@ export default function BespokeEnquiry() {
 
   return <section className="bespoke-enquiry" aria-labelledby="bespoke-enquiry-heading">
     <div className="bespoke-enquiry-intro">
-      <Image className="bespoke-enquiry-photo" src="/signature-flavours/custom.webp" width={300} height={400} unoptimized
+      <Image className="bespoke-enquiry-photo" src="/weddings/flower-crescent.webp" width={1000} height={1333} unoptimized
         alt="Ivory buttercream cake topped with red, orange and yellow flowers" />
       <div className="bespoke-enquiry-copy">
-        <p className="bespoke-enquiry-eyebrow">Bespoke cakes</p>
         <h2 id="bespoke-enquiry-heading">Tell us about your dream cake</h2>
         <p>Looking for something a little different? Share your ideas and we’ll create a personalised design and quote for your celebration.</p>
         <button className="bespoke-enquiry-toggle" type="button" aria-expanded={open} aria-controls="bespoke-form" onClick={() => setOpen(!open)}>

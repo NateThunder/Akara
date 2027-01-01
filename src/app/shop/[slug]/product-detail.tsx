@@ -29,7 +29,7 @@ export default function ProductDetail({ product }: { product: Product }) {
     <div className="product-gallery">
       <div className="product-main-image"><img src={images[image]} alt={`${product.name}${images.length > 1 ? ` — view ${image + 1}` : ""}`} width={1000} height={1000} fetchPriority="high" /></div>
       {images.length > 1 && <div className="product-thumbnails" aria-label="Product photos">{images.map((src, index) => <button key={src + index} type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={image === index} onClick={() => setImage(index)}><img src={src} alt="" width={100} height={100} /></button>)}</div>}
-      <a className="product-back" href="/shop/all">← Back to the collection</a>
+      <a className="product-back" href="/shop/all">Back to the collection</a>
     </div>
     <div className="product-information">
       
@@ -43,7 +43,7 @@ export default function ProductDetail({ product }: { product: Product }) {
       <a className="product-order-button" href={product.href}>Continue to order</a>
       <p className="product-order-hint">Opens our existing ordering site. Choose your options again there to confirm the final price{giftCard ? "." : " and collection or delivery date."}</p>
       {!giftCard && <details className="product-accordion" open><summary>Collection &amp; delivery</summary><p>Please allow 4 days for cake orders. Orders placed by Tuesday midnight can be fulfilled in the same week, subject to availability.</p><p>For a custom cake or a last-minute order, <a href="https://www.akarabakery.co.uk/contact">get in touch</a>.</p></details>}
-      <details className="product-accordion"><summary>Questions about your order?</summary><p>{giftCard ? "Check the product description for where this gift card can be used." : "If you have an allergy or dietary requirement, please contact us before ordering to confirm this product is suitable."}</p><a href="https://www.akarabakery.co.uk/contact">Contact the bakery →</a></details>
+      <details className="product-accordion"><summary>Questions about your order?</summary><p>{giftCard ? "Check the product description for where this gift card can be used." : "If you have an allergy or dietary requirement, please contact us before ordering to confirm this product is suitable."}</p><a href="https://www.akarabakery.co.uk/contact">Contact the bakery</a></details>
     </div>
   </div>;
 }

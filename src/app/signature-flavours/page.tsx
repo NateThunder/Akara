@@ -20,7 +20,7 @@ export default function SignatureFlavoursPage() {
         </header>
         <SignatureFlavours />
         <Link className="signature-page-shop" href="/shop/all?category=Cakes">
-          Shop our cakes <span aria-hidden="true">&rarr;</span>
+          Shop our cakes
         </Link>
       </main>
       <HomeFooter />

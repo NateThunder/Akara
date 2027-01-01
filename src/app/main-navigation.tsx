@@ -10,7 +10,7 @@ const navigation = [
   { label: "Custom Cakes", href: "/custom-cakes" },
   { label: "Weddings", href: "/weddings-events" },
   { label: "Our Story", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Find Us", href: "/contact" },
 ];
 
 function NavigationLinks({ activeIndex = -1 }: { activeIndex?: number }) {
