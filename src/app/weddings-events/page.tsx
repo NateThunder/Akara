@@ -12,11 +12,12 @@ export default function WeddingsPage() {
   return (
     <>
       <main id="main-content" tabIndex={-1} className="wedding-page">
-        <header className="wedding-intro">
-          <h1>Wedding Cakes &amp; Celebrations</h1>
-          <p>Bespoke, flavourful cakes for weddings and special events, made with care and creativity.</p>
-        </header>
         <div className="wedding-layout">
+          <header className="wedding-intro">
+            <h1>Wedding Cakes &amp; Celebrations</h1>
+            <p>From a small gathering to a whole room of guests, we’ll make a cake to suit your celebration. Tell us about your plans, your favourite flavours and how many people you’re inviting.</p>
+            <p>Explore our <a href="/signature-flavours">signature flavours</a> or ask us about a sample box when you enquire.</p>
+          </header>
           <WeddingGallery />
           <WeddingEnquiry />
         </div>

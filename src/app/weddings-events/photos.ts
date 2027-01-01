@@ -1,4 +1,4 @@
-// Akara's weddings & events collection, ordered for the nine-photo grid.
+// Akara's weddings & events collection, ordered for the gallery preview.
 export const photos = [
   ["blush-roses", "Ivory cake with blush roses and dark green leaves"],
   ["strawberry-drip", "Two tiers with chocolate drips and fresh strawberries"],

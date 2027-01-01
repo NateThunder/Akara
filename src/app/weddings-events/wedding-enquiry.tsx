@@ -1,6 +1,7 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 
 const inbox = "orders@akarabakery.co.uk";
 
@@ -23,6 +24,13 @@ function openEnquiryDraft(event: FormEvent<HTMLFormElement>) {
 }
 
 export default function WeddingEnquiry() {
+  const picker = useRef<HTMLInputElement>(null);
+  const [preview, setPreview] = useState("");
+
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview);
+  }, [preview]);
+
   return (
     <section className="wedding-enquiry" aria-labelledby="wedding-enquiry-heading">
       <h2 id="wedding-enquiry-heading">Enquire About Your Cake</h2>
@@ -67,6 +75,25 @@ export default function WeddingEnquiry() {
           <textarea name="message" rows={5} maxLength={1500}
             placeholder="Tell us about your vision, theme, flavours or any special requests..." />
         </label>
+        <div className="enquiry-wide wedding-inspiration">
+          <label htmlFor="inspiration">Inspiration photo (optional)</label>
+          <input ref={picker} id="inspiration" type="file" accept="image/jpeg,image/png,image/webp"
+            aria-describedby="inspiration-note" onChange={event => {
+              const file = event.target.files?.[0];
+              setPreview(file ? URL.createObjectURL(file) : "");
+            }} />
+          {preview && (
+            <div className="wedding-preview">
+              <Image src={preview} alt="Your selected inspiration" width={80} height={80} unoptimized />
+              <button type="button" onClick={() => {
+                setPreview("");
+                if (picker.current) picker.current.value = "";
+                picker.current?.focus();
+              }}>Remove photo</button>
+            </div>
+          )}
+          <p id="inspiration-note">Preview only. Attach your photo in your email app before sending.</p>
+        </div>
         <button className="contact-form-submit enquiry-wide" type="submit" aria-describedby="wedding-email-note">
           Send Enquiry <span aria-hidden="true">→</span>
         </button>
