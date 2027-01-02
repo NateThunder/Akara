@@ -175,7 +175,7 @@ export default function WeddingGallery() {
       </div>
       <div className="wedding-gallery-actions">
         <button type="button" className="wedding-view" aria-haspopup="dialog" onClick={openGallery}>
-          View Full Gallery <span aria-hidden="true">→</span>
+          View Full Gallery
         </button>
       </div>
       <dialog ref={drawer} id="wedding-drawer" className="wedding-drawer" aria-labelledby="wedding-drawer-title"
@@ -192,7 +192,7 @@ export default function WeddingGallery() {
         <div className="wedding-drawer-bar">
           <h2 id="wedding-drawer-title">Gallery</h2>
           <button type="button" onClick={() => drawer.current?.close()}>
-            Back to enquiry <span aria-hidden="true">→</span>
+            Back to enquiry
           </button>
         </div>
         <div className="wedding-grid wedding-collection">

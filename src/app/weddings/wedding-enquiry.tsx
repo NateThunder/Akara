@@ -95,7 +95,7 @@ export default function WeddingEnquiry() {
           <p id="inspiration-note">Preview only. Attach your photo in your email app before sending.</p>
         </div>
         <button className="contact-form-submit enquiry-wide" type="submit" aria-describedby="wedding-email-note">
-          Send Enquiry <span aria-hidden="true">→</span>
+          Send Enquiry
         </button>
         <p className="enquiry-wide enquiry-note" id="wedding-email-note">
           This opens a draft in your email app. Send it there or email <a href={`mailto:${inbox}`}>{inbox}</a> directly.

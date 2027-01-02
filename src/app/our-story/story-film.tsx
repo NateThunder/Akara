@@ -59,7 +59,7 @@ export default function StoryFilm() {
         {!started && (
           <button type="button" aria-label="Play Lewa’s interview" onClick={playFilm}>
             <img ref={poster} onLoad={(event) => paintBleed(bleed.current, event.currentTarget)} src="/Video/About/akara-storefront.webp" width={720} height={946} alt="" fetchPriority="high" />
-            <time dateTime="PT2M11S">2:11</time>
+            <time dateTime="PT2M9S">2:09</time>
             <span>
               <svg aria-hidden="true" viewBox="0 0 16 16" width="26" height="26">
                 <path d="M3 1 15 8 3 15Z" fill="currentColor" />

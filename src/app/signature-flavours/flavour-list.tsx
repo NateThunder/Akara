@@ -127,7 +127,7 @@ function Flavour({ slug }: { slug: Slug }) {
         <summary>{dietary ? "Flavour & dietary notes" : "Flavour notes"}</summary>
         <p>{catalogueDescription ?? description}</p>
         {dietary && <p><strong>{dietary}</strong></p>}
-        <Link href={`/shop/${slug}`}>Shop {name} <span aria-hidden="true">&rarr;</span></Link>
+        <Link href={`/shop/${slug}`}>Shop {name}</Link>
       </details>
     </article>
   );

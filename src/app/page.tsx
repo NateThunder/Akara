@@ -3,9 +3,9 @@ import HomeFooter from "./home-footer";
 import HomeFlavourCarousel from "./home-flavour-carousel";
 
 const categories = [
-  { name: "Celebration Cakes", image: "/signature-flavours/cerealsprinklecake.webp", alt: "Cereal Sprinkle Cake with vanilla buttercream and colourful sprinkles", href: "/shop/all?category=Cakes", description: "Hand-piped cakes for life's sweetest moments.", action: "Shop celebration cakes" },
+  { name: "Celebration Cakes", image: "/signature-flavours/cerealsprinklecake.webp", alt: "Cereal Sprinkle Cake with vanilla buttercream and colourful sprinkles", href: "/shop", description: "Hand-piped cakes for life's sweetest moments.", action: "Shop celebration cakes" },
   { name: "Custom Cakes", image: "/custom-cakes.webp", alt: "Square cake topped with colourful flowers and fresh fruit", href: "/custom-cakes", description: "Choose your flavour, colours and finishing touches.", action: "Explore custom cakes" },
-  { name: "Wedding Cakes", image: "/wedding-cake.webp", alt: "Tiered wedding cake decorated with fresh flowers", href: "/weddings-events", description: "Bespoke designs for your wedding day.", action: "Enquire about wedding cakes" },
+  { name: "Wedding Cakes", image: "/wedding-cake.webp", alt: "Tiered wedding cake decorated with fresh flowers", href: "/weddings", description: "Bespoke designs for your wedding day.", action: "Enquire about wedding cakes" },
 ];
 
 export default function Home() {
@@ -16,9 +16,10 @@ export default function Home() {
         <div className="editorial-hero-copy">
           <h1 id="joy-heading">Our cake<br /> philosophy<br /> is <em>joy.</em></h1>
           <p>Extraordinary cakes. Unexpected flavours.<br />Made with a little imagination in Dennistoun, Glasgow.</p>
-          <a className="hero-button hero-button-primary home-flavour-link" href="#home-signature-flavours">
-            Discover our signature flavours
-          </a>
+          <div className="editorial-hero-actions">
+            <a className="hero-button hero-button-primary home-flavour-link" href="/shop">Shop our cakes</a>
+            <a className="hero-button hero-button-outline home-flavour-link" href="/signature-flavours">Discover our signature flavours</a>
+          </div>
         </div>
         <div className="editorial-hero-photo"><img src="/Carosel3/bannerhero1.webp" alt="Handmade celebration cakes with chocolate and berry buttercream, fresh fruit and piped decorations" width={1672} height={941} fetchPriority="high" /></div>
       </section>

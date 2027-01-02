@@ -49,17 +49,17 @@ export default function AboutPage() {
         <section id="visit-akara" className="story-visit" aria-labelledby="story-visit-heading">
           <div className="story-visit-details">
             <div>
-              <h2 id="story-visit-heading">Come on <em>in.</em></h2>
+              <h2 id="story-visit-heading">Come on in.</h2>
             </div>
             <div>
               <h3>Visit the bakery</h3>
               <address>537 Duke Street<br />Glasgow, G31 1DL</address>
-              <a className="story-link" href="https://www.google.com/maps/dir/?api=1&destination=537+Duke+Street+Glasgow+G31+1DL">Get directions <span aria-hidden="true">&#8599;</span></a>
+              <a className="contact-form-submit" href="https://www.google.com/maps/dir/?api=1&destination=537+Duke+Street+Glasgow+G31+1DL">Get directions</a>
             </div>
             <div>
               <h3>Opening hours</h3>
               <p>Thursday&ndash;Sunday<br />9am&ndash;4pm</p>
-              <a className="story-link" href="/contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
+              <a className="contact-form-submit" href="/find-us">Get in touch</a>
             </div>
           </div>
           <BakeryMap />
