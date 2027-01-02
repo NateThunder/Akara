@@ -59,7 +59,7 @@ export default function AboutPage() {
             <div>
               <h3>Opening hours</h3>
               <p>Thursday&ndash;Sunday<br />9am&ndash;4pm</p>
-              <a className="contact-form-submit" href="/contact">Get in touch</a>
+              <a className="contact-form-submit" href="/find-us">Get in touch</a>
             </div>
           </div>
           <BakeryMap />

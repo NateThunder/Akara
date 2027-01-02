@@ -1,6 +1,6 @@
 import { siteSettings } from "./site-settings";
 
-const quickLinks = [{ label: "Shop", href: "/shop/all" }, { label: "Our Story", href: "/about" }, { label: "Find Us", href: "/contact" }, { label: "FAQs", href: "/#faqs" }];
+const quickLinks = [{ label: "Shop", href: "/shop" }, { label: "Our Story", href: "/our-story" }, { label: "Find Us", href: "/find-us" }, { label: "FAQs", href: "/#faqs" }];
 const information = ["Collection & Delivery", "Ingredients & Allergens", "Terms & Conditions", "Privacy Policy"];
 
 function BotanicalBranch({ className }: { className: string }) {
@@ -21,7 +21,7 @@ function BotanicalBranch({ className }: { className: string }) {
   );
 }
 
-export function EnquiryBanner({ href = "/contact" }: { href?: string }) {
+export function EnquiryBanner({ href = "/find-us" }: { href?: string }) {
   return (
     <section className="enquiry-banner" aria-labelledby="enquiry-heading">
       {siteSettings.showBotanicalLeaves && (

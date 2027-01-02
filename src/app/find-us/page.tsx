@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import BakeryMap from "../about/bakery-map";
+import BakeryMap from "../our-story/bakery-map";
 import HomeFooter from "../home-footer";
 import ContactForm from "./contact-form";
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
             <h2 id="counter-heading">By the <em>slice</em></h2>
             <p>Choose a favourite from the counter or try one of our monthly specials. We serve coffee from The Good Coffee Cartel.</p>
             <p>Found a slice you love? Ask us to make it into a celebration cake.</p>
-            <a className="contact-form-submit" href="/shop/all?category=Cakes">Shop celebration cakes</a>
+            <a className="contact-form-submit" href="/shop">Shop celebration cakes</a>
           </div>
           <Image unoptimized src="/coffee-pour.webp" alt="A barista pouring milk into a coffee" width={1400} height={2100} />
         </section>

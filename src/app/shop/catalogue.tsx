@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import catalogue from "./products.json";
-import { removedProductSlugs } from "../removed-products";
+import { removedProductSlugs } from "./removed-products";
 
 const categories = ["Cakes", "Vegan Cakes", "Gluten Free Cakes", "Cheesecakes", "Cupcakes", "Gift Cards"];
 const defaultCategory = categories[0];
@@ -26,7 +26,7 @@ export default function Catalogue() {
   function selectCategory(value: string) {
     const next = new URLSearchParams(params.toString());
     if (value === defaultCategory) next.delete("category"); else next.set("category", value);
-    router.replace(`/shop/all${next.size ? `?${next}` : ""}`, { scroll: false });
+    router.replace(`/shop${next.size ? `?${next}` : ""}`, { scroll: false });
   }
   return <section className="shop-collection" id="collection" aria-labelledby="collection-heading">
     <header className="shop-collection-heading"><h1 id="collection-heading">Celebration Cakes</h1></header>

@@ -5,12 +5,12 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 // New links inherit URL matching and the shared selected style automatically.
 const navigation = [
-  { label: "Shop", href: "/shop/all", matchPath: "/shop" },
+  { label: "Shop", href: "/shop", matchPath: "/shop" },
   { label: "Signature Flavours", href: "/signature-flavours" },
   { label: "Custom Cakes", href: "/custom-cakes" },
-  { label: "Weddings", href: "/weddings-events" },
-  { label: "Our Story", href: "/about" },
-  { label: "Find Us", href: "/contact" },
+  { label: "Weddings", href: "/weddings" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Find Us", href: "/find-us" },
 ];
 
 function NavigationLinks({ activeIndex = -1 }: { activeIndex?: number }) {

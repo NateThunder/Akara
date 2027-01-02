@@ -19,7 +19,7 @@ export default function SignatureFlavoursPage() {
           <h1>Flavours &amp; <em>Cake Layers</em></h1>
         </header>
         <SignatureFlavours />
-        <Link className="signature-page-shop" href="/shop/all?category=Cakes">
+        <Link className="signature-page-shop" href="/shop">
           Shop our cakes
         </Link>
       </main>
